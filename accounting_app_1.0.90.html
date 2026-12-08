@@ -1,0 +1,5189 @@
+<!DOCTYPE html>
+< lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <title>البرنامج المحاسبي 1.0.90</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --primary: #0f172a;
+      --accent: #1d4ed8;
+      --accent-light: #eff6ff;
+      --income: #059669;
+      --income-light: #ecfdf5;
+      --expense: #dc2626;
+      --expense-light: #fef2f2;
+      --sham: #7c3aed;
+      --sham-light: #f5f3ff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 10px 8px 44px;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    header {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+    }
+
+    .corner-theme-btn {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 5;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .corner-theme-btn:hover {
+      background: rgba(30, 58, 138, 0.78);
+      border-color: rgba(147, 197, 253, 0.7);
+      transform: scale(1.06);
+    }
+
+    .corner-theme-btn:active {
+      transform: scale(0.95);
+    }
+
+    header h1 {
+      margin: 0 0 4px;
+      font-size: clamp(1.15rem, 3.5vw, 1.55rem);
+    }
+
+    header p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.86rem;
+    }
+
+    .brand-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: #0d234a;
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.26);
+      overflow: hidden;
+    }
+
+    .toolbar {
+      width: 100%;
+      max-width: 720px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .date-reset-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .date-box-wrap {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .date-box-wrap input[type="date"] {
+      width: 100%;
+      height: 38px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.97);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.84rem;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
+    }
+
+    .action-tile {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      height: 38px;
+      min-height: 38px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-align: center;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16);
+    }
+
+    .action-tile-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 480px) {
+      .toolbar {
+        gap: 8px;
+      }
+      .action-tile {
+        padding: 9px 10px;
+        font-size: 0.8rem;
+        gap: 6px;
+      }
+    }
+
+    .btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn:hover { background: #f8fafc; }
+    .btn:active { transform: scale(0.99); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #fff;
+      border-color: rgba(147, 197, 253, 0.45);
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%); }
+
+    .btn-income {
+      background: var(--income);
+      color: #fff;
+      border-color: var(--income);
+    }
+    .btn-income:hover { background: #047857; }
+
+    .btn-print {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #fff;
+      border-color: rgba(167, 243, 208, 0.45);
+    }
+    .btn-print:hover { background: linear-gradient(135deg, #059669 0%, #047857 100%); }
+
+    .btn-import {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: rgba(226, 232, 240, 0.9);
+    }
+    .btn-import:hover { background: #f8fafc; }
+
+    .btn-danger {
+      background: #fff1f2;
+      color: #be123c;
+      border-color: #fecdd3;
+    }
+    .btn-danger:hover { background: #ffe4e6; }
+
+    .nav-tabs {
+      width: 100%;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .nav-tab-btn {
+      padding: 10px 22px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .nav-tab-btn:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+    }
+
+    .nav-tab-btn.active {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border-color: #1d4ed8;
+      box-shadow: 0 6px 14px rgba(29, 78, 216, 0.22);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      font-size: 1.05rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .kpi-box {
+      border-radius: 12px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .kpi-box.init { background: var(--accent-light); border-color: #bfdbfe; }
+    .kpi-box.in { background: var(--income-light); border-color: #a7f3d0; }
+    .kpi-box.out { background: var(--expense-light); border-color: #fecaca; }
+    .kpi-box.final { background: #0f172a; color: #fff; border-color: #0f172a; }
+
+    .kpi-label {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .kpi-box.final .kpi-label { color: #cbd5e1; }
+
+    .kpi-value {
+      font-size: clamp(0.98rem, 2.6vw, 1.22rem);
+      font-weight: 900;
+      direction: ltr;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .kpi-box.in .kpi-value { color: var(--income); }
+    .kpi-box.out .kpi-value { color: var(--expense); }
+    .kpi-box.final .kpi-value { color: #38bdf8; }
+
+    .init-row {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .init-row { grid-template-columns: 1fr; }
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    input[type="date"],
+    select {
+      width: 100%;
+      padding: 7px 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input.num-ltr {
+      direction: ltr;
+      text-align: center;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1.75fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .two-col > div {
+      min-width: 0;
+      width: 100%;
+    }
+
+    @media (max-width: 900px) {
+      #vaultOpsSection > div {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .scroll-table-box {
+      max-height: 360px;
+      overflow-y: auto;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .scroll-table-box thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #f8fafc;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 8px 5px;
+      border-bottom: 2px solid var(--border);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 6px 5px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      vertical-align: middle;
+      font-size: 0.84rem;
+    }
+
+    .cashier-name-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .cashier-name-text {
+      cursor: pointer;
+      user-select: none;
+    }
+    .rename-btn {
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+    .rename-btn:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+    }
+
+    .name-col {
+      font-weight: 800;
+      text-align: right !important;
+      padding-right: 10px !important;
+      white-space: nowrap;
+      background: #fafcff;
+    }
+
+    .main-sub-badge {
+      display: inline-block;
+      margin-right: 6px;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.68rem;
+      background: #e0e7ff;
+      color: #1e40af;
+      font-weight: 800;
+    }
+
+    .row-sum-cell {
+      direction: ltr;
+      font-weight: 800;
+      color: var(--income);
+      white-space: nowrap;
+      background: #f0fdf4;
+    }
+
+    .sham-sum-cell {
+      direction: ltr;
+      font-weight: 800;
+      color: var(--sham);
+      white-space: nowrap;
+      background: var(--sham-light);
+    }
+
+    .totals-row td {
+      background: #f1f5f9;
+      font-weight: 800;
+      direction: ltr;
+      border-top: 2px solid var(--border);
+    }
+
+    .totals-row td:first-child {
+      text-align: right;
+      direction: rtl;
+    }
+
+    .cashier-total-bar {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--income-light);
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .sham-total-bar {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--sham-light);
+      border: 1px solid #ddd6fe;
+      color: #5b21b6;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .ltr-num {
+      direction: ltr;
+      font-weight: 800;
+    }
+
+    .quick-switch-fab {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(147, 197, 253, 0.65);
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.28);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+    }
+
+    .quick-switch-fab:hover {
+      box-shadow: 0 10px 24px rgba(29, 78, 216, 0.36);
+    }
+
+    .quick-switch-fab:active {
+      transform: scale(0.96);
+    }
+
+    @media (max-width: 520px) {
+      .quick-switch-fab {
+        bottom: 14px;
+        left: 12px;
+        padding: 9px 13px;
+        font-size: 0.78rem;
+      }
+    }
+
+    .print-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(3px);
+      padding: 12px 10px;
+      overflow-y: auto;
+    }
+
+    .print-modal-backdrop.open {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .print-sheet {
+      width: 100%;
+      max-width: 780px;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+      border: 1px solid #e2e8f0;
+    }
+
+    .print-sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 2px solid #0f172a;
+    }
+
+    .print-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .print-sheet-title h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    .print-sheet-title p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .print-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .print-section {
+      margin-bottom: 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 8px 11px;
+      background: #ffffff;
+    }
+
+    .print-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .print-section-title {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin: 0 0 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .print-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px 8px;
+    }
+
+    .print-kv {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 0.78rem;
+    }
+
+    .print-kv strong {
+      direction: ltr;
+      font-weight: 900;
+      white-space: nowrap;
+      font-size: 0.8rem;
+    }
+
+    .print-note-box {
+      margin-top: 6px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      font-size: 0.76rem;
+      color: #334155;
+    }
+
+    .print-status-banner {
+      margin-top: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 0.82rem;
+    }
+
+    .print-compact-table th,
+    .print-compact-table td {
+      padding: 3px 6px;
+      font-size: 0.75rem;
+    }
+
+    @media (max-width: 600px) {
+      .print-summary-grid { grid-template-columns: 1fr; }
+      .print-sheet-header { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 6mm 8mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        color: #000000 !important;
+        font-size: 11px !important;
+        line-height: 1.3 !important;
+      }
+
+      .container,
+      header,
+      .nav-tabs,
+      .tab-panel,
+      .quick-switch-fab,
+      .print-actions {
+        display: none !important;
+      }
+
+      .print-modal-backdrop,
+      .print-modal-backdrop.open {
+        display: block !important;
+        position: static !important;
+        background: #ffffff !important;
+        backdrop-filter: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+
+      .print-sheet {
+        max-width: 100% !important;
+        width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .print-sheet-header {
+        padding-bottom: 5px !important;
+        margin-bottom: 6px !important;
+        border-bottom-width: 1.5px !important;
+      }
+
+      .print-sheet-title h3 {
+        font-size: 0.96rem !important;
+      }
+
+      .print-sheet-title p {
+        font-size: 0.72rem !important;
+      }
+
+      .print-section {
+        margin-bottom: 6px !important;
+        padding: 5px 8px !important;
+        border-radius: 6px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        border-color: #94a3b8 !important;
+      }
+
+      .print-section-title {
+        font-size: 0.78rem !important;
+        margin: 0 0 4px !important;
+        padding-bottom: 2px !important;
+      }
+
+      .print-summary-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 3px 6px !important;
+      }
+
+      .print-kv {
+        padding: 3px 6px !important;
+        font-size: 0.71rem !important;
+        border-radius: 4px !important;
+      }
+
+      .print-kv strong {
+        font-size: 0.72rem !important;
+      }
+
+      .print-note-box {
+        margin-top: 4px !important;
+        padding: 3px 7px !important;
+        font-size: 0.7rem !important;
+      }
+
+      .print-status-banner {
+        margin-top: 4px !important;
+        padding: 4px 8px !important;
+        font-size: 0.76rem !important;
+        border-radius: 6px !important;
+      }
+
+      .print-compact-table th,
+      .print-compact-table td {
+        padding: 2px 5px !important;
+        font-size: 0.69rem !important;
+      }
+
+      .print-kv,
+      .print-note-box,
+      .print-status-banner,
+      th,
+      .totals-row td {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  
+    body.dark-theme {
+      --bg: #18181b;
+      --card: #27272a;
+      --primary: #f4f4f5;
+      --accent: #a1a1aa;
+      --accent-light: rgba(161, 161, 170, 0.16);
+      --income: #4ade80;
+      --income-light: rgba(74, 222, 128, 0.12);
+      --expense: #f87171;
+      --expense-light: rgba(248, 113, 113, 0.13);
+      --sham: #c4b5fd;
+      --sham-light: rgba(196, 181, 253, 0.13);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --border: #3f3f46;
+    }
+
+    body.dark-theme header {
+      background: linear-gradient(135deg, #18181b 0%, #3f3f46 100%);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    body.dark-theme .btn {
+      background: #323236;
+      color: #f4f4f5;
+      border-color: #52525b;
+    }
+    body.dark-theme .btn:hover { background: #3f3f46; }
+
+    body.dark-theme .btn-primary {
+      background: linear-gradient(135deg, #52525b 0%, #3f3f46 100%);
+      color: #ffffff;
+      border-color: #71717a;
+    }
+    body.dark-theme .btn-primary:hover {
+      background: linear-gradient(135deg, #71717a 0%, #52525b 100%);
+    }
+
+    body.dark-theme .btn-import {
+      background: #323236;
+      color: #f4f4f5;
+      border-color: #52525b;
+    }
+    body.dark-theme .btn-import:hover { background: #3f3f46; }
+
+    body.dark-theme .btn-danger {
+      background: rgba(127, 29, 29, 0.35);
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.4);
+    }
+
+    body.dark-theme .nav-tab-btn {
+      background: #27272a;
+      color: #d4d4d8;
+      border-color: #3f3f46;
+    }
+    body.dark-theme .nav-tab-btn:hover {
+      background: #323236;
+      border-color: #71717a;
+      color: #ffffff;
+    }
+    body.dark-theme .nav-tab-btn.active {
+      background: linear-gradient(135deg, #52525b 0%, #3f3f46 100%);
+      color: #ffffff;
+      border-color: #a1a1aa;
+    }
+
+    body.dark-theme input[type="number"],
+    body.dark-theme input[type="text"],
+    body.dark-theme input[type="password"],
+    body.dark-theme input[type="date"],
+    body.dark-theme select {
+      background: #18181b;
+      color: #f4f4f5;
+      border-color: #52525b;
+    }
+
+    body.dark-theme .scroll-table-box {
+      border-color: #3f3f46;
+    }
+    body.dark-theme .scroll-table-box thead th,
+    body.dark-theme th {
+      background: #1f1f23;
+      color: #a1a1aa;
+      border-bottom-color: #3f3f46;
+    }
+    body.dark-theme td {
+      border-bottom-color: #323236;
+    }
+    body.dark-theme .name-col {
+      background: #222226;
+    }
+    body.dark-theme .row-sum-cell {
+      background: rgba(74, 222, 128, 0.1);
+    }
+    body.dark-theme .sham-sum-cell {
+      background: rgba(196, 181, 253, 0.11);
+    }
+    body.dark-theme .totals-row td {
+      background: #1f1f23;
+      border-top-color: #52525b;
+    }
+    body.dark-theme .rename-btn {
+      background: #27272a;
+      color: #e4e4e7;
+      border-color: #52525b;
+    }
+    body.dark-theme .main-sub-badge {
+      background: rgba(161, 161, 170, 0.22);
+      color: #e4e4e7;
+    }
+    body.dark-theme .cashier-total-bar {
+      background: rgba(74, 222, 128, 0.1);
+      border-color: rgba(74, 222, 128, 0.28);
+      color: #86efac;
+    }
+    body.dark-theme .kpi-box {
+      background: #1f1f23;
+      border-color: #3f3f46;
+    }
+    body.dark-theme .kpi-box.init { background: rgba(161, 161, 170, 0.14); border-color: #52525b; }
+    body.dark-theme .kpi-box.in { background: rgba(74, 222, 128, 0.12); border-color: rgba(74, 222, 128, 0.3); }
+    body.dark-theme .kpi-box.out { background: rgba(248, 113, 113, 0.12); border-color: rgba(248, 113, 113, 0.3); }
+    body.dark-theme .kpi-box.final { background: #141417; border-color: #52525b; }
+
+    .copy-total-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.14s ease, transform 0.1s ease, border-color 0.14s ease;
+      white-space: nowrap;
+    }
+    .copy-total-btn:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+    }
+    .copy-total-btn:active {
+      transform: scale(0.95);
+    }
+    body.dark-theme .copy-total-btn {
+      background: #323236;
+      color: #f1f5f9;
+      border-color: #52525b;
+    }
+    body.dark-theme .copy-total-btn:hover {
+      background: #1f3152;
+      border-color: #60a5fa;
+      color: #93c5fd;
+    }
+    .customer-batch-card {
+      margin-bottom: 14px;
+    }
+    .batch-checks-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .batch-check-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 6px 4px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .batch-check-chip input {
+      width: 120px !important;
+      padding: 5px 7px !important;
+      font-size: 0.82rem !important;
+    }
+    .batch-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .batch-stat {
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .batch-stat strong {
+      direction: ltr;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .batch-history-item {
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+    body.dark-theme .batch-check-chip,
+    body.dark-theme .batch-stat,
+    body.dark-theme .batch-history-item {
+      background: #1f1f23;
+      border-color: #3f3f46;
+    }
+  
+    .check-amount-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+    .check-amount-wrap .main-check-amount {
+      min-width: 0;
+      flex: 1 1 auto;
+      padding: 6px 6px !important;
+      font-size: 0.8rem !important;
+      letter-spacing: -0.2px;
+    }
+    .check-plus-btn {
+      padding: 4px 7px !important;
+      border-radius: 8px !important;
+      font-size: 0.85rem !important;
+      font-weight: 900 !important;
+      line-height: 1.1 !important;
+      flex-shrink: 0;
+    }
+    .subchecks-box {
+      margin-top: 6px;
+      padding: 6px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .subcheck-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+    .subcheck-row span {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .subcheck-row input {
+      min-width: 0;
+      flex: 1 1 auto;
+      padding: 4px 5px !important;
+      font-size: 0.76rem !important;
+      letter-spacing: -0.2px;
+    }
+    .split-note-box {
+      margin-top: 6px;
+      padding: 7px 8px;
+      border-radius: 10px;
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .split-field-row {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 2px;
+    }
+    .split-field-row label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #5b21b6;
+      white-space: nowrap;
+    }
+    .split-field-row input {
+      width: 100% !important;
+      min-width: 0;
+      padding: 5px 7px !important;
+      font-size: 0.78rem !important;
+      letter-spacing: -0.2px;
+    }
+    .split-cash-input {
+      background: rgba(16, 185, 129, 0.08) !important;
+      border-color: #6ee7b7 !important;
+      color: #065f46 !important;
+      font-weight: 900 !important;
+    }
+    .split-cap-alert {
+      margin-top: 2px;
+      padding: 5px 7px;
+      border-radius: 8px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      font-size: 0.69rem;
+      font-weight: 800;
+      line-height: 1.35;
+      text-align: center;
+    }
+    body.dark-theme .subchecks-box {
+      background: #1f1f23;
+      border-color: #3f3f46;
+    }
+    body.dark-theme .split-note-box {
+      background: rgba(124, 58, 237, 0.12);
+      border-color: rgba(167, 139, 250, 0.35);
+    }
+    body.dark-theme .split-field-row label {
+      color: #c4b5fd;
+    }
+    body.dark-theme .split-cash-input {
+      background: rgba(16, 185, 129, 0.14) !important;
+      border-color: rgba(74, 222, 128, 0.45) !important;
+      color: #86efac !important;
+    }
+    body.dark-theme .split-cap-alert {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(251, 191, 36, 0.5);
+      color: #fde68a;
+    }
+
+
+    .about-modal-backdrop:not(.open) {
+      display: none !important;
+    }
+    .about-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 130;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      padding: 16px 12px;
+      overflow-y: auto;
+    }
+    .about-modal-backdrop.open {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-sheet {
+      width: 100%;
+      max-width: 560px;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.38);
+      border: 1px solid #e2e8f0;
+    }
+    body.dark-theme .about-sheet {
+      background: #27272a;
+      color: #f1f5f9;
+      border-color: #3f3f46;
+    }
+    .about-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .about-badge-ver {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+    .about-features {
+      margin: 12px 0;
+      padding-inline-start: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.86rem;
+    }
+    .about-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+    @media (max-width: 520px) {
+      .about-meta-grid { grid-template-columns: 1fr; }
+    }
+    .about-meta-box {
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    body.dark-theme .about-meta-box {
+      background: #1f1f23;
+    }
+    .corner-lang-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 5;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .corner-lang-btn:hover {
+      background: rgba(30, 58, 138, 0.78);
+      border-color: rgba(147, 197, 253, 0.7);
+      transform: scale(1.04);
+    }
+    .about-btn-row {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      justify-content: center;
+    }
+
+  
+    /* === Side Drawer (Slide-out Menu from Right) === */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 125;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 126;
+      width: min(330px, 84vw);
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: -12px 0 36px rgba(15, 23, 42, 0.24);
+      transform: translateX(100%);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-left: 1px solid var(--border);
+    }
+    .side-drawer.open {
+      transform: translateX(0);
+    }
+    body.dark-theme .side-drawer {
+      background: #202024;
+      color: #f4f4f5;
+      border-left-color: #3f3f46;
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.55);
+    }
+    .drawer-header {
+      padding: 18px 16px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .drawer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .drawer-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    body.dark-theme .drawer-close-btn {
+      background: #323236;
+      color: #f1f5f9;
+      border-color: #52525b;
+    }
+    .drawer-nav-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .drawer-item-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: inherit;
+      padding: 13px 14px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: right;
+      font-size: 0.94rem;
+      font-weight: 800;
+      transition: background 0.14s ease, transform 0.1s ease;
+    }
+    .drawer-item-btn:hover {
+      background: rgba(29, 78, 216, 0.08);
+    }
+    body.dark-theme .drawer-item-btn:hover {
+      background: rgba(59, 130, 246, 0.14);
+    }
+    .drawer-item-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .drawer-item-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+    .drawer-item-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    body.dark-theme .drawer-item-badge {
+      background: rgba(161, 161, 170, 0.2);
+      color: #e4e4e7;
+    }
+    .drawer-footer {
+      border-top: 1px solid var(--border);
+      padding: 8px 8px 14px;
+      background: rgba(15, 23, 42, 0.015);
+    }
+    body.dark-theme .drawer-footer {
+      background: rgba(24, 24, 27, 0.55);
+    }
+    .header-menu-trigger {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 5;
+      height: 38px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .header-menu-trigger:hover {
+      background: rgba(30, 58, 138, 0.78);
+      border-color: rgba(147, 197, 253, 0.7);
+      transform: scale(1.04);
+    }
+    .toolbar-single-row {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    @media print {
+      .drawer-backdrop,
+      .side-drawer,
+      .header-menu-trigger {
+        display: none !important;
+      }
+    }
+
+  
+    /* === Lock Day, Backup Reminder & Snapshot Recovery === */
+    .day-lock-bar {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .day-lock-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.22);
+      color: #a7f3d0;
+      border: 1px solid rgba(110, 231, 183, 0.35);
+    }
+    .day-lock-status.locked {
+      background: rgba(245, 158, 11, 0.25);
+      color: #fde68a;
+      border-color: rgba(252, 211, 77, 0.55);
+    }
+    body.day-locked-mode .tab-panel input:not([type="date"]),
+    body.day-locked-mode .tab-panel select:not(#preFundingModeSelect) {
+      opacity: 0.82;
+      background-color: rgba(148, 163, 184, 0.14) !important;
+      cursor: not-allowed;
+    }
+    body.day-locked-mode .tab-panel .btn-danger,
+    body.day-locked-mode .tab-panel .check-plus-btn,
+    body.day-locked-mode .tab-panel .rename-btn {
+      pointer-events: none;
+      opacity: 0.45;
+    }
+    .smart-banner {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #f59e0b;
+      background: #fffbeb;
+      color: #78350f;
+      font-size: 0.84rem;
+      font-weight: 800;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .smart-banner.open {
+      display: flex;
+    }
+    .smart-banner.recovery {
+      border-color: #3b82f6;
+      background: #eff6ff;
+      color: #1e3a8a;
+    }
+    body.dark-theme .smart-banner {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+    }
+    body.dark-theme .smart-banner.recovery {
+      background: rgba(59, 130, 246, 0.16);
+      border-color: rgba(96, 165, 250, 0.45);
+      color: #bfdbfe;
+    }
+
+  
+    /* === Unlock PIN Modal === */
+    .pin-modal-backdrop:not(.open) {
+      display: none !important;
+    }
+    .pin-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 135;
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(4px);
+      padding: 16px 12px;
+    }
+    .pin-modal-backdrop.open {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 24px;
+    }
+    .pin-sheet {
+      width: 100%;
+      max-width: 390px;
+      margin-top: 12px;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.42);
+      border: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) {
+      .pin-modal-backdrop.open {
+        padding-top: 12px;
+      }
+      .pin-sheet {
+        margin-top: 4px;
+        padding: 14px 16px;
+      }
+    }
+    body.dark-theme .pin-sheet {
+      background: #27272a;
+      color: #f1f5f9;
+      border-color: #3f3f46;
+    }
+
+    .sub-nav-tabs {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .sub-tab-btn {
+      padding: 8px 20px;
+      border-radius: 11px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sub-tab-btn:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+    }
+    .sub-tab-btn.active {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      border-color: #2563eb;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+    }
+    .req-subpanel {
+      display: none;
+    }
+    .req-subpanel.active {
+      display: block;
+    }
+    body.dark-theme .sub-tab-btn {
+      background: #27272a;
+      color: #d4d4d8;
+      border-color: #3f3f46;
+    }
+    body.dark-theme .sub-tab-btn:hover {
+      background: #323236;
+      border-color: #71717a;
+      color: #ffffff;
+    }
+    body.dark-theme .sub-tab-btn.active {
+      background: linear-gradient(135deg, #52525b 0%, #3f3f46 100%);
+      color: #ffffff;
+      border-color: #a1a1aa;
+    }
+
+    .pin-error-msg {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #dc2626;
+      min-height: 18px;
+    }
+.num-ltr, .ltr-num, .kpi-value, .row-sum-cell, .sham-sum-cell, .totals-row td {
+      font-variant-numeric: tabular-nums;
+    }
+
+  </style>
+</head>
+<>
+  <div class="container">
+    <header style="padding:14px 14px; gap:10px;">
+      <button type="button" class="header-menu-trigger" id="openDrawerBtn" onclick="openSideDrawer()" aria-label="فتح القائمة الجانبية" style="width:38px; padding:0; border-radius:50%;">
+        <span style="font-size:1.15rem; line-height:1;">☰</span>
+      </button>
+      <div class="brand-logo" style="display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%;">
+        <div class="brand-badge" aria-label="شعار البرنامج المحاسبي">
+          <svg width="56" height="56" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="120" height="120" rx="22" fill="#0d234a"/>
+            <path d="M36 66V53H29.5L42 39L54.5 53H48V66H36Z" fill="#284b8a"/>
+            <path d="M54 66V45H47.5L60 31L72.5 45H66V66H54Z" fill="#284b8a"/>
+            <path d="M72 66V41H65.5L78 27V41H72V66Z" fill="#284b8a"/>
+            <path d="M78 27L90.5 41H84V66H78V27Z" fill="#1fc17b"/>
+            <rect x="36" y="71" width="22" height="4.5" rx="1.2" fill="#1fc17b"/>
+            <rect x="62" y="71" width="22" height="4.5" rx="1.2" fill="#1fc17b"/>
+            <rect x="36" y="79" width="22" height="4.5" rx="1.2" fill="#1fc17b"/>
+            <rect x="62" y="79" width="22" height="4.5" rx="1.2" fill="#1fc17b"/>
+            <rect x="36" y="87" width="22" height="4.5" rx="1.2" fill="#1fc17b"/>
+            <rect x="62" y="87" width="22" height="4.5" rx="1.2" fill="#1fc17b"/>
+            <circle cx="27" cy="75" r="4.2" stroke="#284b8a" stroke-width="2.6"/>
+            <circle cx="27" cy="87" r="4.2" stroke="#284b8a" stroke-width="2.6"/>
+            <circle cx="93" cy="75" r="4.2" stroke="#284b8a" stroke-width="2.6"/>
+            <circle cx="93" cy="87" r="4.2" stroke="#284b8a" stroke-width="2.6"/>
+          </svg>
+        </div>
+      </div>
+      <div class="toolbar-single-row" style="gap:8px;">
+        <div class="day-lock-bar" id="dayLockBar">
+          <span class="day-lock-status" id="dayLockBadge">🔓 اليوم مفتوح للتعديل</span>
+          <button type="button" class="btn" id="toggleDayLockBtn" onclick="toggleDayLock(event)" style="padding:5px 12px; font-weight:900; pointer-events:auto !important; opacity:1 !important;">
+            اعتماد وإقفال اليوم
+          </button>
+        </div>
+        <div class="date-reset-row">
+          <div class="date-box-wrap">
+            <input type="date" id="workDate" onchange="switchDate(this.value)" aria-label="تاريخ العمل" />
+          </div>
+          <button type="button" class="btn btn-danger action-tile" onclick="resetCurrentDay()">
+            <span class="action-tile-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              </svg>
+            </span>
+            <span>تصفير اليوم</span>
+          </button>
+        </div>
+      </div>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importDayJSON(event)" />
+    </header>
+
+    <div id="backupReminderBanner" class="smart-banner" role="status">
+      <span id="backupReminderText">مضى أكثر من 24 ساعة منذ آخر تصدير لنسخة احتياطية JSON.</span>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" onclick="exportDayJSON(); dismissBackupReminder();">تصدير الآن</button>
+        <button type="button" class="btn" onclick="dismissBackupReminder()">لاحقاً</button>
+      </div>
+    </div>
+
+    <div id="snapshotRecoveryBanner" class="smart-banner recovery" role="status">
+      <span id="snapshotRecoveryText">توجد نقطة أمان محفوظة قبل آخر تعديل/تصفير/استيراد.</span>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" onclick="restoreLastSnapshot()">استعادة النسخة السابقة</button>
+        <button type="button" class="btn" onclick="dismissSnapshotBanner()">إخفاء</button>
+      </div>
+    </div>
+
+    <div class="nav-tabs" role="tablist">
+      <button type="button" class="nav-tab-btn active" id="tabBtn_vault" onclick="switchTab('vault')">
+        الصندوق
+      </button>
+      <button type="button" class="nav-tab-btn" id="tabBtn_requests" onclick="switchTab('requests')">
+        الطلبات
+      </button>
+      <button type="button" class="nav-tab-btn" id="tabBtn_funding" onclick="switchTab('funding')">
+        التمويل
+      </button>
+    </div>
+
+    <div id="tabPanel_vault" class="tab-panel active">
+    <div class="card">
+
+      <div class="init-row">
+        <div>
+          <label class="field-label" for="initBalance">الرصيد الابتدائي (SP)</label>
+          <input type="text" inputmode="decimal" id="initBalance" class="num-ltr" placeholder="0" oninput="onFormattedManualInput(this, () => { const d = getCurrentDayData(); d.initBalance = parseFormattedNumber(this.value); persistDayData(d); recalc(); })" onblur="formatInputElement(this)" />
+        </div>
+        <div>
+          <label class="field-label" for="dayNotes">ملاحظات اليوم</label>
+          <input type="text" id="dayNotes" placeholder="أي ملاحظات أو مرجع تسوية..." oninput="saveAndRecalc()" />
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box init">
+          <div class="kpi-label">الرصيد الابتدائي</div>
+          <div class="kpi-value" id="kpiInit">0 SP</div>
+        </div>
+        <div class="kpi-box in">
+          <div class="kpi-label">إجمالي المقبوضات</div>
+          <div class="kpi-value" id="kpiReceipts">+0 SP</div>
+        </div>
+        <div class="kpi-box out">
+          <div class="kpi-label">إجمالي المدفوعات</div>
+          <div class="kpi-value" id="kpiPayments">-0 SP</div>
+        </div>
+        <div class="kpi-box final">
+          <div class="kpi-label">الرصيد الحالي</div>
+          <div class="kpi-value" id="kpiFinal">0 SP</div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px; display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 14px; border-radius:10px; background:#f8fafc; border-right:4px solid #16a34a; border-top:1px solid #e2e8f0; border-bottom:1px solid #e2e8f0; border-left:1px solid #e2e8f0;">
+          <span style="font-size:0.88rem; font-weight:800; color:#334155; white-space:nowrap;">السحب — نقداً</span>
+          <span style="font-size:1rem; font-weight:900; color:#15803d; direction:ltr; white-space:nowrap;" id="topChecksCash">0 SP</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 14px; border-radius:10px; background:#f8fafc; border-right:4px solid #7c3aed; border-top:1px solid #e2e8f0; border-bottom:1px solid #e2e8f0; border-left:1px solid #e2e8f0;">
+          <span style="font-size:0.88rem; font-weight:800; color:#334155; white-space:nowrap;">السحب — شام كاش</span>
+          <span style="font-size:1rem; font-weight:900; color:#6d28d9; direction:ltr; white-space:nowrap;" id="topChecksSham">0 SP</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 14px; border-radius:10px; background:#f8fafc; border-right:4px solid #059669; border-top:1px solid #e2e8f0; border-bottom:1px solid #e2e8f0; border-left:1px solid #e2e8f0;">
+          <span style="font-size:0.88rem; font-weight:800; color:#334155; white-space:nowrap;">مقبوضات إضافية — نقداً</span>
+          <span style="font-size:1rem; font-weight:900; color:#047857; direction:ltr; white-space:nowrap;" id="topReceiptsCash">0 SP</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 14px; border-radius:10px; background:#f8fafc; border-right:4px solid #5b21b6; border-top:1px solid #e2e8f0; border-bottom:1px solid #e2e8f0; border-left:1px solid #e2e8f0;">
+          <span style="font-size:0.88rem; font-weight:800; color:#334155; white-space:nowrap;">مقبوضات إضافية — شام كاش</span>
+          <span style="font-size:1rem; font-weight:900; color:#5b21b6; direction:ltr; white-space:nowrap;" id="topReceiptsSham">0 SP</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 14px; border-radius:10px; background:#f8fafc; border-right:4px solid #dc2626; border-top:1px solid #e2e8f0; border-bottom:1px solid #e2e8f0; border-left:1px solid #e2e8f0;">
+          <span style="font-size:0.88rem; font-weight:800; color:#334155; white-space:nowrap;">عدد طلبات السحب</span>
+          <span style="font-size:1rem; font-weight:900; color:#dc2626; direction:ltr; white-space:nowrap;" id="vaultChecksCount">0</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 14px; border-radius:10px; background:#f8fafc; border-right:4px solid #059669; border-top:1px solid #e2e8f0; border-bottom:1px solid #e2e8f0; border-left:1px solid #e2e8f0;">
+          <span style="font-size:0.88rem; font-weight:800; color:#334155; white-space:nowrap;">عدد طلبات الإيداع</span>
+          <span style="font-size:1rem; font-weight:900; color:#047857; direction:ltr; white-space:nowrap;" id="vaultReceiptsCount">0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="auditCard">
+      <h2 style="justify-content:center; text-align:center;">
+        <span>الجرد الفعلي ومطابقة الرصيد</span>
+      </h2>
+
+      <div style="overflow-x:auto; margin-bottom:14px;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28%;">الفئة</th>
+              <th style="width:36%;">عدد القطع</th>
+              <th style="width:36%;">المجموع</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="name-col" style="text-align:center !important;">500</td>
+              <td><input type="text" inputmode="decimal" id="auditPiece_500" class="num-ltr" placeholder="0" oninput="onFormattedManualInput(this, saveAuditAndRecalc)" onblur="formatInputElement(this)" /></td>
+              <td class="row-sum-cell" id="auditLine_500">0 SP</td>
+            </tr>
+            <tr>
+              <td class="name-col" style="text-align:center !important;">200</td>
+              <td><input type="text" inputmode="decimal" id="auditPiece_200" class="num-ltr" placeholder="0" oninput="onFormattedManualInput(this, saveAuditAndRecalc)" onblur="formatInputElement(this)" /></td>
+              <td class="row-sum-cell" id="auditLine_200">0 SP</td>
+            </tr>
+            <tr>
+              <td class="name-col" style="text-align:center !important;">100</td>
+              <td><input type="text" inputmode="decimal" id="auditPiece_100" class="num-ltr" placeholder="0" oninput="onFormattedManualInput(this, saveAuditAndRecalc)" onblur="formatInputElement(this)" /></td>
+              <td class="row-sum-cell" id="auditLine_100">0 SP</td>
+            </tr>
+            <tr>
+              <td class="name-col" style="text-align:center !important;">50</td>
+              <td><input type="text" inputmode="decimal" id="auditPiece_50" class="num-ltr" placeholder="0" oninput="onFormattedManualInput(this, saveAuditAndRecalc)" onblur="formatInputElement(this)" /></td>
+              <td class="row-sum-cell" id="auditLine_50">0 SP</td>
+            </tr>
+            <tr>
+              <td class="name-col" style="text-align:center !important;">25</td>
+              <td><input type="text" inputmode="decimal" id="auditPiece_25" class="num-ltr" placeholder="0" oninput="onFormattedManualInput(this, saveAuditAndRecalc)" onblur="formatInputElement(this)" /></td>
+              <td class="row-sum-cell" id="auditLine_25">0 SP</td>
+            </tr>
+            <tr>
+              <td class="name-col" style="text-align:center !important;">10</td>
+              <td><input type="text" inputmode="decimal" id="auditPiece_10" class="num-ltr" placeholder="0" oninput="onFormattedManualInput(this, saveAuditAndRecalc)" onblur="formatInputElement(this)" /></td>
+              <td class="row-sum-cell" id="auditLine_10">0 SP</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
+        <div style="padding:10px 14px; border-radius:10px; background:#f0fdf4; border:1px solid #bbf7d0; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <span style="font-size:0.88rem; font-weight:800; color:#166534; white-space:nowrap;">قيمة الرصيد الورقي</span>
+          <span style="font-size:1.02rem; font-weight:900; color:#15803d; direction:ltr; white-space:nowrap;" id="paperBalanceTotal">0 SP</span>
+        </div>
+        <div style="padding:10px 14px; border-radius:10px; background:#f5f3ff; border:1px solid #ddd6fe; display:flex; justify-content:space-between; align-items:center; gap:12px;">
+          <label class="field-label" for="shamAppBalance" style="color:#5b21b6; margin-bottom:0; font-size:0.88rem; font-weight:800; white-space:nowrap;">رصيد برنامج شام كاش (SP)</label>
+          <input type="text" inputmode="decimal" id="shamAppBalance" class="num-ltr" placeholder="0" style="max-width:210px; text-align:left;" oninput="onFormattedManualInput(this, saveAuditAndRecalc)" onblur="formatInputElement(this)" />
+        </div>
+      </div>
+
+      <div id="auditResultBox" style="padding:14px 16px; border-radius:14px; background:#f8fafc; border:1.5px solid #cbd5e1; display:flex; flex-direction:column; gap:10px; box-shadow:0 3px 10px rgba(15, 23, 42, 0.04);">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding-bottom:10px; border-bottom:1px dashed rgba(15, 23, 42, 0.12);">
+          <span style="font-size:0.88rem; font-weight:800; color:#334155; white-space:nowrap;">الإجمالي</span>
+          <div style="display:inline-flex; align-items:center; gap:8px;">
+            <strong class="ltr-num" id="actualTotalDisplay" style="font-size:1.06rem; font-weight:900; color:#0f172a; direction:ltr; white-space:nowrap;">0 SP</strong>
+            <button type="button" class="copy-total-btn" id="copyActualTotalBtn" onclick="copyActualTotalValue()" title="نسخ الإجمالي" aria-label="نسخ الإجمالي">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="copyActualTotalLabel">نسخ</span>
+            </button>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <div style="font-size:0.92rem; font-weight:900;" id="auditStatusText">الجرد مطابق تماماً</div>
+          <div id="auditDiffBadge" style="padding:4px 10px; border-radius:999px; background:rgba(255,255,255,0.8); border:1px solid rgba(15,23, 42, 0.08); font-size:1rem; font-weight:900; direction:ltr; white-space:nowrap;"><span id="auditDiffValue">0 SP</span></div>
+        </div>
+      </div>
+    
+      <div id="rolloverCheckCard" style="display:none; margin-top:10px; padding:10px 12px; border-radius:10px; border:1px solid #cbd5e1; background:#f8fafc;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div style="font-size:0.88rem; font-weight:900;" id="rolloverCheckStatusText">فحص تدوير الرصيد</div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="rolloverDiffBadge" style="padding:3px 10px; border-radius:999px; background:#ffffff; border:1px solid rgba(15,23,42,0.1); font-size:0.9rem; font-weight:900; direction:ltr; white-space:nowrap;">0</span>
+            <button type="button" id="copyDailyQuickSummaryBtn" onclick="copyQuickDailySummary()" style="padding:5px 10px; border-radius:8px; border:1px solid rgba(15,23,42,0.12); background:#ffffff; cursor:pointer; font-size:0.82rem; font-weight:800;">
+              <span id="copyDailyQuickSummaryLabel">نسخ ملخص اليوم</span>
+            </button>
+          </div>
+        </div>
+      
+      <div id="liveAnomalyAlertBox" style="display:none; margin-top:8px; padding:9px 12px; border-radius:10px; border:1px solid #f59e0b; background:#fffbeb; color:#92400e; font-size:0.84rem; font-weight:800;">
+        <div id="liveAnomalyAlertList"></div>
+      </div></div></div>
+
+    </div>
+
+    <div id="tabPanel_requests" class="tab-panel">
+      <div class="sub-nav-tabs" role="tablist" aria-label="أنواع الطلبات">
+        <button type="button" class="sub-tab-btn active" id="reqSubTabBtn_withdraw" onclick="switchRequestSubTab('withdraw')">
+          السحب
+        </button>
+        <button type="button" class="sub-tab-btn" id="reqSubTabBtn_deposit" onclick="switchRequestSubTab('deposit')">
+          الإيداع
+        </button>
+      </div>
+
+      <div id="vaultOpsSection">
+        <div id="reqSubPanel_withdraw" class="req-subpanel active">
+          <div class="card">
+            <h2 style="flex-wrap:nowrap;">
+              <span>السحب</span>
+              <button class="btn btn-primary" onclick="addCheckRow()" title="إضافة" style="padding:4px 12px; font-size:1.1rem; line-height:1.2;">+</button>
+            </h2>
+            <div class="scroll-table-box">
+              <table style="table-layout: fixed; width: 100%;">
+                <thead>
+                  <tr>
+                    <th style="width:7%;">#</th>
+                    <th style="width:42%;">المبلغ</th>
+                    <th style="width:41%;">ملاحظة</th>
+                    <th style="width:10%;">حذف</th>
+                  </tr>
+                </thead>
+                <tbody id="checksBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="reqSubPanel_deposit" class="req-subpanel">
+          <div class="card">
+            <h2 style="flex-wrap:nowrap;">
+              <span>الإيداع</span>
+              <button class="btn btn-primary" onclick="addReceiptRow()" title="إضافة" style="padding:4px 12px; font-size:1.1rem; line-height:1.2;">+</button>
+            </h2>
+            <div class="scroll-table-box">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:10%;">#</th>
+                    <th style="width:42%;">المبلغ</th>
+                    <th style="width:36%;">ملاحظة</th>
+                    <th style="width:12%;">حذف</th>
+                  </tr>
+                </thead>
+                <tbody id="receiptsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tabPanel_funding" class="tab-panel">
+      <div>
+        <div class="card" id="preFundingSummaryCard">
+          <h2 style="justify-content:center; text-align:center;">
+            <span>ملخص التمويل والشام كاش</span>
+          </h2>
+
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>البيان</th>
+                  <th>500</th>
+                  <th>200</th>
+                  <th>100</th>
+                  <th>50</th>
+                  <th>25</th>
+                  <th>10</th>
+                  <th>الإجمالي</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="name-col">
+                    <div style="display:flex; flex-direction:column; gap:5px;">
+                      <span>مجموع التمويل</span>
+                      <select id="preFundingModeSelect" onchange="recalc()" style="padding:4px 6px; font-size:0.75rem; font-weight:800;">
+                        <option value="all">تمويل كامل</option>
+                        <option value="excl_main_1">بدون تمويل 1</option>
+                        <option value="excl_main_1_2">بدون تمويل 1+2</option>
+                      </select>
+                    </div>
+                  </td>
+                  <td class="row-sum-cell" id="summaryFund_500">0</td>
+                  <td class="row-sum-cell" id="summaryFund_200">0</td>
+                  <td class="row-sum-cell" id="summaryFund_100">0</td>
+                  <td class="row-sum-cell" id="summaryFund_50">0</td>
+                  <td class="row-sum-cell" id="summaryFund_25">0</td>
+                  <td class="row-sum-cell" id="summaryFund_10">0</td>
+                  <td class="row-sum-cell" id="summaryFund_total">0 SP</td>
+                </tr>
+                <tr>
+                  <td class="name-col">جدول الشام كاش</td>
+                  <td class="sham-sum-cell" id="summarySham_500">0</td>
+                  <td class="sham-sum-cell" id="summarySham_200">0</td>
+                  <td class="sham-sum-cell" id="summarySham_100">0</td>
+                  <td class="sham-sum-cell" id="summarySham_50">0</td>
+                  <td class="sham-sum-cell" id="summarySham_25">0</td>
+                  <td class="sham-sum-cell" id="summarySham_10">0</td>
+                  <td class="sham-sum-cell" id="summarySham_total">0 SP</td>
+                </tr>
+                <tr class="totals-row">
+                  <td class="name-col" style="color:#1e3a8a;">مجموع الفئات</td>
+                  <td id="summaryBoth_500" style="color:#1e3a8a;">0</td>
+                  <td id="summaryBoth_200" style="color:#1e3a8a;">0</td>
+                  <td id="summaryBoth_100" style="color:#1e3a8a;">0</td>
+                  <td id="summaryBoth_50" style="color:#1e3a8a;">0</td>
+                  <td id="summaryBoth_25" style="color:#1e3a8a;">0</td>
+                  <td id="summaryBoth_10" style="color:#1e3a8a;">0</td>
+                  <td id="summaryBoth_total" style="color:#059669;">0 SP</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="justify-content:center; text-align:center;">
+            <span>جدول التمويل</span>
+          </h2>
+
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>الاسم</th>
+                  <th>500</th>
+                  <th>200</th>
+                  <th>100</th>
+                  <th>50</th>
+                  <th>25</th>
+                  <th>10</th>
+                  <th>إجمالي السطر</th>
+                </tr>
+              </thead>
+              <tbody id="fundingTableBody"></tbody>
+              <tfoot>
+                <tr class="totals-row">
+                  <td style="color:#1d4ed8;">إجمالي عدد الكروزات</td>
+                  <td id="colKrouz_500" style="color:#1d4ed8;">0</td>
+                  <td id="colKrouz_200" style="color:#1d4ed8;">0</td>
+                  <td id="colKrouz_100" style="color:#1d4ed8;">0</td>
+                  <td id="colKrouz_50" style="color:#1d4ed8;">0</td>
+                  <td id="colKrouz_25" style="color:#1d4ed8;">0</td>
+                  <td id="colKrouz_10" style="color:#1d4ed8;">0</td>
+                  <td id="colKrouz_all" style="color:#1d4ed8;">0 كروز</td>
+                </tr>
+                <tr class="totals-row">
+                  <td>الإجمالي</td>
+                  <td id="colTot_500">0</td>
+                  <td id="colTot_200">0</td>
+                  <td id="colTot_100">0</td>
+                  <td id="colTot_50">0</td>
+                  <td id="colTot_25">0</td>
+                  <td id="colTot_10">0</td>
+                  <td id="colTot_all" style="color:var(--income);">0 SP</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div class="cashier-total-bar">
+            <span>إجمالي جدول التمويل:</span>
+            <span class="ltr-num" id="totalFundingAll">0 SP</span>
+          </div>
+          </div>
+
+        <div class="card">
+          <h2 style="justify-content:center; text-align:center;">
+            <span>جدول الشام كاش</span>
+          </h2>
+
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>الاسم</th>
+                  <th>500</th>
+                  <th>الإجمالي (مرتبط)</th>
+                  <th>الإجمالي (يدوي)</th>
+                </tr>
+              </thead>
+              <tbody id="shamTableBody"></tbody>
+              <tfoot>
+                <tr class="totals-row">
+                  <td>الإجمالي</td>
+                  <td id="shamColKrouz_500" style="color:#1d4ed8;">0</td>
+                  <td id="shamColTot_linked" style="color:var(--sham);">0 SP</td>
+                  <td id="shamColTot_manual" style="color:#0f172a;">0 SP</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sideDrawerBackdrop" class="drawer-backdrop" onclick="closeSideDrawer()"></div>
+  <aside id="sideDrawer" class="side-drawer" role="dialog" aria-modal="true" aria-label="القائمة الجانبية">
+    <div>
+      <div class="drawer-header">
+        <div class="drawer-brand">
+          <span style="font-size:1.25rem;">📊</span>
+          <div>
+            <div style="font-weight:900; font-size:0.98rem;">البرنامج المحاسبي</div>
+            <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">إدارة الصندوق والعمليات</div>
+          </div>
+        </div>
+        <button type="button" class="drawer-close-btn" onclick="closeSideDrawer()" aria-label="إغلاق القائمة">✕</button>
+      </div>
+
+      <div class="drawer-nav-list">
+        <button type="button" class="drawer-item-btn" id="drawerThemeBtn" onclick="toggleThemeMode()">
+          <span class="drawer-item-main">
+            <span class="drawer-item-icon" id="themeToggleIcon" style="background:rgba(59,130,246,0.12); color:#1d4ed8;">🌙</span>
+            <span id="drawerThemeLabel">الوضع الداكن</span>
+          </span>
+          <span class="drawer-item-badge" id="drawerThemeBadge">فاتح</span>
+        </button>
+
+        <button type="button" class="drawer-item-btn" onclick="closeSideDrawer(); exportDayJSON();">
+          <span class="drawer-item-main">
+            <span class="drawer-item-icon" style="background:rgba(37,99,235,0.12); color:#1d4ed8;">📤</span>
+            <span>تصدير نسخة احتياطية</span>
+          </span>
+          <span class="drawer-item-badge">JSON</span>
+        </button>
+
+        <button type="button" class="drawer-item-btn" onclick="closeSideDrawer(); document.getElementById('importFile').click();">
+          <span class="drawer-item-main">
+            <span class="drawer-item-icon" style="background:rgba(16,185,129,0.12); color:#059669;">📥</span>
+            <span>استيراد نسخة احتياطية</span>
+          </span>
+          <span class="drawer-item-badge">JSON</span>
+        </button>
+
+        <button type="button" class="drawer-item-btn" id="drawerPinBtn" onclick="closeSideDrawer(); openPinSetupModal();">
+          <span class="drawer-item-main">
+            <span class="drawer-item-icon" style="background:rgba(29,78,216,0.14); color:#1d4ed8;">🔑</span>
+            <span>رمز قفل اليوم (PIN)</span>
+          </span>
+          <span class="drawer-item-badge" id="drawerPinBadge">غير مفعل</span>
+        </button>
+
+        <button type="button" class="drawer-item-btn" id="drawerRestoreBtn" onclick="closeSideDrawer(); restoreLastSnapshot();">
+          <span class="drawer-item-main">
+            <span class="drawer-item-icon" style="background:rgba(245,158,11,0.14); color:#b45309;">⏪</span>
+            <span>استعادة نقطة الأمان</span>
+          </span>
+          <span class="drawer-item-badge" id="drawerSnapshotBadge">متاحة</span>
+        </button>
+
+        <button type="button" class="drawer-item-btn" onclick="closeSideDrawer(); openDailyPrintSummary();">
+          <span class="drawer-item-main">
+            <span class="drawer-item-icon" style="background:rgba(5,150,105,0.14); color:#047857;">🖨️</span>
+            <span id="btnPrintSummaryText">ملخص يومي للطباعة</span>
+          </span>
+          <span class="drawer-item-badge">تقرير</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <button type="button" class="drawer-item-btn" id="openAboutBtn" onclick="closeSideDrawer(); openAboutModal();">
+        <span class="drawer-item-main">
+          <span class="drawer-item-icon" style="background:rgba(124,58,237,0.12); color:#6d28d9;">ℹ️</span>
+          <span id="aboutBtnLabel">حول التطبيق</span>
+        </span>
+        <span class="drawer-item-badge">1.0.90</span>
+      </button>
+    </div>
+  </aside>
+
+  <div id="printSummaryModal" class="print-modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="printModalTitle" onclick="if (event.target === this) closeDailyPrintSummary();">
+    <div class="print-sheet" id="printSheet">
+      <div class="print-sheet-header">
+        <div class="print-brand-group">
+          <svg width="36" height="36" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="120" height="120" rx="22" fill="#0d234a"/>
+            <path d="M36 66V53H29.5L42 39L54.5 53H48V66H36Z" fill="#284b8a"/>
+            <path d="M54 66V45H47.5L60 31L72.5 45H66V66H54Z" fill="#284b8a"/>
+            <path d="M72 66V41H65.5L78 27V41H72V66Z" fill="#284b8a"/>
+            <path d="M78 27L90.5 41H84V66H78V27Z" fill="#1fc17b"/>
+            <rect x="36" y="71" width="22" height="4.5" rx="1.2" fill="#1fc17b"/>
+            <rect x="62" y="71" width="22" height="4.5" rx="1.2" fill="#1fc17b"/>
+            <rect x="36" y="79" width="22" height="4.5" rx="1.2" fill="#1fc17b"/>
+            <rect x="62" y="79" width="22" height="4.5" rx="1.2" fill="#1fc17b"/>
+            <rect x="36" y="87" width="22" height="4.5" rx="1.2" fill="#1fc17b"/>
+            <rect x="62" y="87" width="22" height="4.5" rx="1.2" fill="#1fc17b"/>
+            <circle cx="27" cy="75" r="4.2" stroke="#284b8a" stroke-width="2.6"/>
+            <circle cx="27" cy="87" r="4.2" stroke="#284b8a" stroke-width="2.6"/>
+            <circle cx="93" cy="75" r="4.2" stroke="#284b8a" stroke-width="2.6"/>
+            <circle cx="93" cy="87" r="4.2" stroke="#284b8a" stroke-width="2.6"/>
+          </svg>
+          <div class="print-sheet-title">
+            <h3 id="printModalTitle">الملخص اليومي للصندوق</h3>
+            <p id="printDateSubtitle">التاريخ: —</p>
+          </div>
+        </div>
+        <div class="print-actions">
+          <button type="button" class="btn btn-primary" onclick="window.print()">طباعة الآن</button>
+          <button type="button" class="btn btn-income" onclick="shareSummaryWhatsApp()" title="مشاركة عبر واتساب" aria-label="مشاركة عبر واتساب" style="display:inline-flex; align-items:center; justify-content:center; padding:6px 10px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.08c-.24.68-1.41 1.3-1.93 1.35-.5.05-1.13.07-1.82-.15-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.15-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.27-.29.59-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2.01.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg></button>
+          <button type="button" id="closePrintSummaryBtn" class="btn btn-danger" onclick="closeDailyPrintSummary(event);">إغلاق</button>
+        </div>
+      </div>
+
+      <div id="printSummaryContent"></div>
+    </div>
+  </div>
+
+    <div id="aboutAppModal" class="about-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle" onclick="if (event.target === this) closeAboutModal();">
+    <div class="about-sheet" id="aboutSheet">
+      <div class="about-header">
+        <div>
+          <h3 id="aboutModalTitle" style="margin:0 0 4px; font-size:1.1rem; font-weight:900;">حول البرنامج المحاسبي 1.0.90</h3>
+          <span class="about-badge-ver" id="aboutVersionBadge">النسخة 1.0.90</span>
+        </div>
+        <button type="button" class="btn btn-danger" onclick="closeAboutModal()" id="aboutCloseBtnTop">إغلاق</button>
+      </div>
+
+      <p id="aboutDescText" style="margin:0 0 10px; font-size:0.88rem; color:var(--muted); line-height:1.6;">
+        نظام محاسبي يومي مخصص لإدارة الصندوق والمطابقة النقدية، متابعة طلبات السحب والإيداع، تنظيم جداول التمويل وشام كاش، وتوليد تقارير جاهزة للطباعة ومشاركة واتساب.
+      </p>
+
+      <ul class="about-features" id="aboutFeaturesList">
+        <li>متابعة الرصيد الابتدائي والمقبوضات والمدفوعات وحساب الرصيد الحالي تلقائياً.</li>
+        <li>الجرد الورقي حسب الفئات ومطابقة الرصيد مع برنامج شام كاش وإظهار الزيادة أو النقص.</li>
+        <li>جداول التمويل وشام كاش وحساب عدد الكروزات والمجاميع بدقة.</li>
+        <li>تصدير واستيراد نسخ احتياطية بصيغة JSON، والطباعة ومشاركة الملخص عبر واتساب.</li>
+      </ul>
+
+      <div class="about-meta-grid">
+        <div class="about-meta-box">
+          <div style="color:var(--muted); font-weight:700;" id="aboutMetaVerLabel">رقم النسخة</div>
+          <div style="font-weight:900; margin-top:2px;" id="aboutMetaVerVal">1.0.90</div>
+        </div>
+        <div class="about-meta-box">
+          <div style="color:var(--muted); font-weight:700;" id="aboutMetaStorageLabel">التخزين والنسخ الاحتياطي</div>
+          <div style="font-weight:900; margin-top:2px;" id="aboutMetaStorageVal">تخزين محلي (LocalStorage + JSON)</div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-top:14px;">
+        <button type="button" class="btn" onclick="closeAboutModal()" id="aboutCloseBtnBottom">تم</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pinPromptModal" class="pin-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pinPromptTitle" onclick="if (event.target === this) closePinPromptModal();">
+    <div class="pin-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid var(--border);">
+        <h3 id="pinPromptTitle" style="margin:0; font-size:1.02rem; font-weight:900;">إدخال رمز فك القفل (PIN)</h3>
+        <button type="button" class="btn" onclick="closePinPromptModal()">✕</button>
+      </div>
+      <p id="pinPromptDesc" style="margin:0 0 10px; font-size:0.84rem; color:var(--muted);">أدخل رمز PIN المكوّن من 4 إلى 8 أرقام لفك قفل اليوم.</p>
+      <input type="password" inputmode="numeric" maxlength="8" id="pinPromptInput" class="num-ltr" placeholder="••••" style="font-size:1.1rem; letter-spacing:4px; text-align:center;" onkeydown="if (event.key === 'Enter') { event.preventDefault(); submitPinPrompt(); }" />
+      <div class="pin-error-msg" id="pinPromptError"></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button type="button" class="btn" onclick="closePinPromptModal()">إلغاء</button>
+        <button type="button" class="btn btn-primary" onclick="submitPinPrompt()">تأكيد وفك القفل</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pinSetupModal" class="pin-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pinSetupTitle" onclick="if (event.target === this) closePinSetupModal();">
+    <div class="pin-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid var(--border);">
+        <h3 id="pinSetupTitle" style="margin:0; font-size:1.02rem; font-weight:900;">إعداد رمز قفل اليوم (PIN)</h3>
+        <button type="button" class="btn" onclick="closePinSetupModal()">✕</button>
+      </div>
+      <p style="margin:0 0 10px; font-size:0.82rem; color:var(--muted);">عند تفعيل رمز PIN، سيُطلب منك إدخاله قبل فك قفل أي يوم معتمد.</p>
+      <div id="pinCurrentWrap" style="margin-bottom:10px; display:none;">
+        <label class="field-label" for="pinCurrentInput">الرمز الحالي</label>
+        <input type="password" inputmode="numeric" maxlength="8" id="pinCurrentInput" class="num-ltr" placeholder="••••" style="text-align:center; letter-spacing:3px;" />
+      </div>
+      <div style="margin-bottom:10px;">
+        <label class="field-label" for="pinNewInput">الرمز الجديد (4–8 أرقام)</label>
+        <input type="password" inputmode="numeric" maxlength="8" id="pinNewInput" class="num-ltr" placeholder="••••" style="text-align:center; letter-spacing:3px;" />
+      </div>
+      <div>
+        <label class="field-label" for="pinConfirmInput">تأكيد الرمز الجديد</label>
+        <input type="password" inputmode="numeric" maxlength="8" id="pinConfirmInput" class="num-ltr" placeholder="••••" style="text-align:center; letter-spacing:3px;" onkeydown="if (event.key === 'Enter') { event.preventDefault(); savePinSetup(); }" />
+      </div>
+      <div class="pin-error-msg" id="pinSetupError"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-top:12px;">
+        <button type="button" class="btn btn-danger" id="disablePinBtn" onclick="disableDayPin()" style="display:none;">إلغاء تفعيل PIN</button>
+        <div style="display:flex; gap:8px; margin-right:auto;">
+          <button type="button" class="btn" onclick="closePinSetupModal()">إلغاء</button>
+          <button type="button" class="btn btn-primary" onclick="savePinSetup()">حفظ الرمز</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="quick-switch-fab" id="quickSwitchFab" onclick="quickSwitchTab()" title="تبديل سريع بين الصفحات">
+    <span id="quickSwitchFabText">الطلبات</span>
+    <span aria-hidden="true">⇄</span>
+  </button>
+
+  <script>
+    const DENOMS = [500, 200, 100, 50, 25, 10];
+
+    const FUNDING_ROWS = [
+      { id: 'main_1', label: 'الرئيسي 1', tag: '', isMain: true },
+      { id: 'main_2', label: 'الرئيسي 2', tag: '', isMain: true },
+      { id: 'main_3', label: 'الرئيسي 3', tag: '', isMain: true },
+      { id: 'الشحمة', label: 'الشحمة', isMain: false },
+      { id: 'يونس', label: 'يونس', isMain: false },
+      { id: 'حسن', label: 'حسن', isMain: false },
+      { id: 'سامر', label: 'سامر', isMain: false },
+      { id: 'فندي', label: 'فندي', isMain: false },
+      { id: 'دهان', label: 'دهان', isMain: false },
+      { id: 'هلال', label: 'هلال', isMain: false },
+      { id: 'فادي', label: 'فادي', isMain: false },
+      { id: 'منهل', label: 'منهل', isMain: false }
+    ];
+
+    const SHAM_PEOPLE = [
+      'الشحمة', 'يونس', 'حسن', 'سامر', 'فندي', 'دهان', 'هلال', 'فادي', 'منهل'
+    ];
+
+    const STORAGE_KEY = 'payment_cashier_vault_v43';
+
+    let currentDate = new Date().toISOString().slice(0, 10);
+
+    function loadStore() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveStore(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    function emptyDenoms() {
+      return { 500: '', 200: '', 100: '', 50: '', 25: '', 10: '' };
+    }
+
+    const DEFAULT_CASHIERS = [
+      'الشحمة', 'يونس', 'حسن', 'سامر', 'فندي', 'دهان', 'هلال', 'فادي', 'منهل'
+    ];
+
+    function getDefaultCashierLabels() {
+      const map = {};
+      DEFAULT_CASHIERS.forEach((n, i) => {
+        map[`cashier_${i}`] = n;
+      });
+      return map;
+    }
+
+    function getEmptyDay() {
+      const funding = {};
+      FUNDING_ROWS.forEach(r => {
+        funding[r.id] = emptyDenoms();
+      });
+      const shamCash = {};
+      const shamManual = {};
+      DEFAULT_CASHIERS.forEach((_, idx) => {
+        const key = `cashier_${idx}`;
+        shamCash[key] = emptyDenoms();
+        shamManual[key] = '';
+      });
+      shamCash.main_delivered = emptyDenoms();
+      shamManual.main_delivered = '';
+      return {
+        initBalance: '',
+        dayNotes: '',
+        auditPieces: emptyDenoms(),
+        shamAppBalance: '',
+        cashierLabels: getDefaultCashierLabels(),
+        funding,
+        shamCash,
+        shamManual,
+        checks: [{ amount: '', note: 'نقداً', status: 'active', subChecks: [], shamPart: '', cashPart: '', lastEditedSplit: 'sham' }],
+        receipts: [{ amount: '', note: 'نقداً' }]
+      };
+    }
+
+    function normalizeDigits(str) {
+      return String(str)
+        .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
+        .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0));
+    }
+
+    function parseFormattedNumber(val) {
+      if (val === null || val === undefined) return '';
+      const normalized = normalizeDigits(val);
+      const cleaned = normalized.replace(/[,\u066C\u060C\s]/g, '').replace(/[^0-9.-]/g, '').trim();
+      if (cleaned === '' || cleaned === '-' || cleaned === '.') return '';
+      return cleaned;
+    }
+
+    function formatCommaInput(val) {
+      const cleaned = parseFormattedNumber(val);
+      if (cleaned === '') return '';
+      const neg = cleaned.startsWith('-') ? '-' : '';
+      const unsigned = neg ? cleaned.slice(1) : cleaned;
+      const parts = unsigned.split('.');
+      const intPart = parts[0] || '0';
+      const formattedInt = Number(intPart).toLocaleString('en-US');
+      if (parts.length > 1) {
+        return `${neg}${formattedInt}.${parts[1]}`;
+      }
+      return `${neg}${formattedInt}`;
+    }
+
+    function formatInputElement(el) {
+      if (!el) return;
+      el.value = formatCommaInput(el.value);
+    }
+
+    function onFormattedManualInput(el, callback) {
+      const rawBefore = el.value;
+      const cleaned = parseFormattedNumber(rawBefore);
+      let formatted = '';
+      if (cleaned !== '') {
+        formatted = formatCommaInput(cleaned);
+        if (rawBefore.endsWith('.') && !formatted.includes('.')) {
+          formatted += '.';
+        }
+      }
+      if (el.value !== formatted) {
+        el.value = formatted;
+      }
+      if (typeof callback === 'function') {
+        callback(cleaned);
+      }
+    }
+
+    function formatSP(num) {
+      const n = Number(num) || 0;
+      return `${Math.round(n).toLocaleString('en-US')} SP`;
+    }
+
+    function calcDenomsTotal(denomsObj) {
+      if (!denomsObj) return 0;
+      let sum = 0;
+      DENOMS.forEach(d => {
+        const krouz = parseFloat(denomsObj[d]) || 0;
+        sum += krouz * 1000 * d;
+      });
+      return sum;
+    }
+
+    function getCurrentDayData() {
+      const store = loadStore();
+      const raw = store[currentDate];
+      if (!raw) return getEmptyDay();
+      const base = getEmptyDay();
+      base.isLocked = Boolean(raw.isLocked);
+      base.initBalance = raw.initBalance ?? '';
+      base.dayNotes = raw.dayNotes ?? '';
+      base.auditPieces = Object.assign(emptyDenoms(), raw.auditPieces || {});
+      base.shamAppBalance = raw.shamAppBalance ?? '';
+
+      const defaultLabels = getDefaultCashierLabels();
+      base.cashierLabels = Object.assign({}, defaultLabels);
+      if (raw.cashierLabels && typeof raw.cashierLabels === 'object') {
+        Object.keys(defaultLabels).forEach(k => {
+          if (typeof raw.cashierLabels[k] === 'string' && raw.cashierLabels[k].trim() !== '') {
+            base.cashierLabels[k] = raw.cashierLabels[k].trim();
+          }
+        });
+      }
+
+      FUNDING_ROWS.forEach(r => {
+        let saved = null;
+        if (raw.funding) {
+          saved = raw.funding[r.id] || (r.id === 'main_1' ? raw.funding['سكر'] : null);
+          if (!saved && !r.isMain && base.cashierLabels[r.id]) {
+            saved = raw.funding[base.cashierLabels[r.id]];
+          }
+        }
+        base.funding[r.id] = Object.assign(emptyDenoms(), saved || {});
+      });
+
+      DEFAULT_CASHIERS.forEach((defaultName, idx) => {
+        const key = `cashier_${idx}`;
+        const currentLabel = base.cashierLabels[key];
+        const savedSham = raw.shamCash && (raw.shamCash[key] || raw.shamCash[currentLabel] || raw.shamCash[defaultName]);
+        base.shamCash[key] = Object.assign(emptyDenoms(), savedSham || {});
+        const savedMan = raw.shamManual && (
+          raw.shamManual[key] != null ? raw.shamManual[key] :
+          (raw.shamManual[currentLabel] != null ? raw.shamManual[currentLabel] : raw.shamManual[defaultName])
+        );
+        base.shamManual[key] = (savedMan != null) ? savedMan : '';
+      });
+      const savedMainDeliveredSham = raw.shamCash && raw.shamCash.main_delivered;
+      base.shamCash.main_delivered = Object.assign(emptyDenoms(), savedMainDeliveredSham || {});
+      const savedMainDeliveredMan = raw.shamManual && raw.shamManual.main_delivered;
+      base.shamManual.main_delivered = (savedMainDeliveredMan != null) ? savedMainDeliveredMan : '';
+
+      base.checks = Array.isArray(raw.checks)
+        ? raw.checks.map(c => {
+            const subs = Array.isArray(c.subChecks) ? c.subChecks.map(s => s ?? '') : [];
+            const computedAmt = subs.length > 0
+              ? String(Math.round(subs.reduce((acc, s) => acc + (parseFloat(parseFormattedNumber(s)) || 0), 0)))
+              : (c.amount ?? '');
+            return {
+              amount: computedAmt,
+              note: c.note ?? 'نقداً',
+              status: c.status || 'active',
+              subChecks: subs,
+              shamPart: c.shamPart ?? '',
+              cashPart: c.cashPart ?? '',
+              lastEditedSplit: c.lastEditedSplit === 'cash' ? 'cash' : 'sham'
+            };
+          })
+        : [{ amount: '', note: 'نقداً', status: 'active', subChecks: [], shamPart: '', cashPart: '', lastEditedSplit: 'sham' }];
+      base.receipts = Array.isArray(raw.receipts)
+        ? raw.receipts.map(r => ({ amount: r.amount ?? '', note: r.note ?? '' }))
+        : [{ amount: '', note: '' }];
+      return base;
+    }
+
+    function persistDayData(dayObj) {
+      const store = loadStore();
+      store[currentDate] = dayObj;
+      saveStore(store);
+    }
+
+    let activeTab = 'vault';
+
+    let activeRequestSubTab = 'withdraw';
+
+    function switchRequestSubTab(subTab) {
+      activeRequestSubTab = (subTab === 'deposit') ? 'deposit' : 'withdraw';
+      const wBtn = document.getElementById('reqSubTabBtn_withdraw');
+      const dBtn = document.getElementById('reqSubTabBtn_deposit');
+      const wPanel = document.getElementById('reqSubPanel_withdraw');
+      const dPanel = document.getElementById('reqSubPanel_deposit');
+      if (wBtn) wBtn.classList.toggle('active', activeRequestSubTab === 'withdraw');
+      if (dBtn) dBtn.classList.toggle('active', activeRequestSubTab === 'deposit');
+      if (wPanel) wPanel.classList.toggle('active', activeRequestSubTab === 'withdraw');
+      if (dPanel) dPanel.classList.toggle('active', activeRequestSubTab === 'deposit');
+    }
+
+    function switchTab(tabName) {
+      const validTabs = ['vault', 'requests', 'funding'];
+      activeTab = validTabs.includes(tabName) ? tabName : 'vault';
+
+      const vaultPanel = document.getElementById('tabPanel_vault');
+      const requestsPanel = document.getElementById('tabPanel_requests');
+      const fundingPanel = document.getElementById('tabPanel_funding');
+
+      const vaultBtn = document.getElementById('tabBtn_vault');
+      const requestsBtn = document.getElementById('tabBtn_requests');
+      const fundingBtn = document.getElementById('tabBtn_funding');
+
+      if (vaultPanel) vaultPanel.classList.toggle('active', activeTab === 'vault');
+      if (requestsPanel) requestsPanel.classList.toggle('active', activeTab === 'requests');
+      if (fundingPanel) fundingPanel.classList.toggle('active', activeTab === 'funding');
+
+      if (vaultBtn) vaultBtn.classList.toggle('active', activeTab === 'vault');
+      if (requestsBtn) requestsBtn.classList.toggle('active', activeTab === 'requests');
+      if (fundingBtn) fundingBtn.classList.toggle('active', activeTab === 'funding');
+
+      const fabText = document.getElementById('quickSwitchFabText');
+      if (fabText) {
+        if (activeTab === 'vault') fabText.textContent = 'الطلبات';
+        else if (activeTab === 'requests') fabText.textContent = 'التمويل';
+        else fabText.textContent = 'الصندوق';
+      }
+    }
+
+    function quickSwitchTab() {
+      const order = ['vault', 'requests', 'funding'];
+      const idx = order.indexOf(activeTab);
+      const nextTab = order[(idx + 1) % order.length];
+      switchTab(nextTab);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchDate(newDate) {
+      if (!newDate) return;
+      currentDate = newDate;
+      renderAll();
+    }
+
+    function renameCashier(cashierKey) {
+      if (isDayLocked(getCurrentDayData())) return;
+      const d = getCurrentDayData();
+      const currentName = (d.cashierLabels && d.cashierLabels[cashierKey]) || cashierKey;
+      const confirmChange = confirm(`هل أنت متأكد من رغبتك بتغيير اسم أمين الصندوق (${currentName})؟`);
+      if (!confirmChange) return;
+
+      const nextName = prompt(`أدخل الاسم الجديد لأمين الصندوق بدلاً من (${currentName}):`, currentName);
+      if (nextName === null) return;
+      const trimmed = nextName.trim();
+      if (!trimmed) {
+        alert('لا يمكن أن يكون الاسم فارغاً.');
+        return;
+      }
+
+      d.cashierLabels[cashierKey] = trimmed;
+      persistDayData(d);
+      renderFundingTable(d);
+      renderShamTable(d);
+      recalc();
+    }
+
+    function updateFundingCell(rowId, denom, val, rIdx) {
+      const d = getCurrentDayData();
+      if (isDayLocked(d)) return;
+      d.funding[rowId][denom] = val;
+      persistDayData(d);
+      const rowTotEl = document.getElementById(`funding_tot_${rIdx}`);
+      if (rowTotEl) rowTotEl.textContent = formatSP(calcDenomsTotal(d.funding[rowId]));
+      recalc();
+    }
+
+    function updateShamCell(personName, denom, val, pIdx) {
+      const d = getCurrentDayData();
+      if (isDayLocked(d)) return;
+      d.shamCash[personName][denom] = val;
+      persistDayData(d);
+      const rowTotEl = document.getElementById(`sham_linked_${pIdx}`);
+      if (rowTotEl) rowTotEl.textContent = formatSP(calcDenomsTotal(d.shamCash[personName]));
+      recalc();
+    }
+
+    function updateShamManual(personName, val) {
+      const d = getCurrentDayData();
+      if (isDayLocked(d)) return;
+      d.shamManual[personName] = val;
+      persistDayData(d);
+      recalc();
+    }
+
+    function getCheckSplitValues(chk) {
+      const totalAmt = Math.max(0, parseFloat(parseFormattedNumber(chk.amount)) || 0);
+      const hasSham = parseFormattedNumber(chk.shamPart) !== '';
+      const hasCash = parseFormattedNumber(chk.cashPart) !== '';
+      let shamNum = Math.max(0, parseFloat(parseFormattedNumber(chk.shamPart)) || 0);
+      let cashNum = Math.max(0, parseFloat(parseFormattedNumber(chk.cashPart)) || 0);
+
+      if (shamNum > totalAmt) shamNum = totalAmt;
+      if (cashNum > totalAmt) cashNum = totalAmt;
+
+      if (chk.lastEditedSplit === 'cash') {
+        if (hasCash) {
+          shamNum = Math.max(0, totalAmt - cashNum);
+        } else if (hasSham) {
+          cashNum = Math.max(0, totalAmt - shamNum);
+        } else {
+          shamNum = 0;
+          cashNum = totalAmt;
+        }
+      } else {
+        if (hasSham) {
+          cashNum = Math.max(0, totalAmt - shamNum);
+        } else if (hasCash) {
+          shamNum = Math.max(0, totalAmt - cashNum);
+        } else {
+          shamNum = 0;
+          cashNum = totalAmt;
+        }
+      }
+
+      return {
+        totalAmt,
+        shamNum: Math.round(shamNum),
+        cashNum: Math.round(cashNum)
+      };
+    }
+
+    function setSplitCapAlert(checkIdx, show, msg) {
+      const alertEl = document.getElementById(`checkSplitAlert_${checkIdx}`);
+      if (!alertEl) return;
+      if (show) {
+        alertEl.textContent = msg || 'تم تثبيت القيمة عند الحد الأعلى للمبلغ وتصفير الخانة الأخرى.';
+        alertEl.style.display = 'block';
+      } else {
+        alertEl.style.display = 'none';
+      }
+    }
+
+    function syncCheckSubTotal(chk) {
+      if (Array.isArray(chk.subChecks) && chk.subChecks.length > 0) {
+        const sum = chk.subChecks.reduce((acc, v) => acc + (parseFloat(parseFormattedNumber(v)) || 0), 0);
+        chk.amount = sum > 0 ? String(Math.round(sum)) : '0';
+      }
+      const totalAmt = Math.max(0, parseFloat(parseFormattedNumber(chk.amount)) || 0);
+      let shamVal = Math.max(0, parseFloat(parseFormattedNumber(chk.shamPart)) || 0);
+      let cashVal = Math.max(0, parseFloat(parseFormattedNumber(chk.cashPart)) || 0);
+
+      if (chk.lastEditedSplit === 'cash') {
+        if (cashVal > totalAmt) {
+          cashVal = totalAmt;
+          shamVal = 0;
+        } else {
+          shamVal = Math.max(0, totalAmt - cashVal);
+        }
+      } else {
+        if (shamVal > totalAmt) {
+          shamVal = totalAmt;
+          cashVal = 0;
+        } else {
+          cashVal = Math.max(0, totalAmt - shamVal);
+        }
+      }
+
+      if (parseFormattedNumber(chk.shamPart) !== '' || parseFormattedNumber(chk.cashPart) !== '') {
+        chk.shamPart = String(Math.round(shamVal));
+        chk.cashPart = String(Math.round(cashVal));
+      }
+    }
+
+    function addCheckRow() {
+      const d = getCurrentDayData();
+      if (isDayLocked(d)) return;
+      d.checks.unshift({ amount: '', note: 'نقداً', status: 'active', subChecks: [], shamPart: '', cashPart: '', lastEditedSplit: 'sham' });
+      persistDayData(d);
+      renderChecks(d);
+      recalc();
+      const firstAmt = document.querySelector('#checksBody tr:first-child .main-check-amount');
+      if (firstAmt && !firstAmt.readOnly) firstAmt.focus();
+    }
+
+    function removeCheckRow(idx) {
+      if (isDayLocked(getCurrentDayData())) return;
+      const d = getCurrentDayData();
+      const chk = d.checks[idx] || {};
+      const amtText = chk.amount ? `${Number(chk.amount).toLocaleString('en-US')} SP` : 'بدون مبلغ';
+      if (!confirm(`هل أنت متأكد من حذف الطلب رقم (${idx + 1}) بقيمة (${amtText})؟`)) return;
+      d.checks.splice(idx, 1);
+      persistDayData(d);
+      renderChecks(d);
+      recalc();
+    }
+
+    function updateCheckField(idx, field, val) {
+      const d = getCurrentDayData();
+      const chk = d.checks[idx];
+      if (!chk) return;
+      chk[field] = val;
+      if (field === 'note') {
+        if (val !== 'شام كاش + نقداً') {
+          chk.shamPart = '';
+          chk.cashPart = '';
+          chk.lastEditedSplit = 'sham';
+        } else {
+          const totalAmt = Math.max(0, parseFloat(parseFormattedNumber(chk.amount)) || 0);
+          chk.shamPart = '0';
+          chk.cashPart = String(Math.round(totalAmt));
+          chk.lastEditedSplit = 'sham';
+        }
+        persistDayData(d);
+        renderChecks(d);
+        recalc();
+        return;
+      }
+      if (field === 'amount') {
+        const totalAmt = Math.max(0, parseFloat(parseFormattedNumber(val)) || 0);
+        if (chk.note === 'شام كاش + نقداً') {
+          let shamNum = Math.max(0, parseFloat(parseFormattedNumber(chk.shamPart)) || 0);
+          let cashNum = Math.max(0, parseFloat(parseFormattedNumber(chk.cashPart)) || 0);
+          let cappedMsg = '';
+
+          if (chk.lastEditedSplit === 'cash') {
+            if (cashNum > totalAmt) {
+              cashNum = totalAmt;
+              shamNum = 0;
+              cappedMsg = 'تم تثبيت «نقداً» عند الحد الأعلى لالمبلغ وتصفير «شام كاش».';
+            } else {
+              shamNum = Math.max(0, totalAmt - cashNum);
+            }
+          } else {
+            if (shamNum > totalAmt) {
+              shamNum = totalAmt;
+              cashNum = 0;
+              cappedMsg = 'تم تثبيت «شام كاش» عند الحد الأعلى لالمبلغ وتصفير «نقداً».';
+            } else {
+              cashNum = Math.max(0, totalAmt - shamNum);
+            }
+          }
+
+          chk.shamPart = String(Math.round(shamNum));
+          chk.cashPart = String(Math.round(cashNum));
+          persistDayData(d);
+          updateCheckSplitLive(idx, d, cappedMsg);
+          recalc();
+          return;
+        }
+        persistDayData(d);
+        recalc();
+        return;
+      }
+      persistDayData(d);
+      recalc();
+    }
+
+    function toggleSubChecks(idx) {
+      if (isDayLocked(getCurrentDayData())) return;
+      const d = getCurrentDayData();
+      const chk = d.checks[idx];
+      if (!chk) return;
+      if (!Array.isArray(chk.subChecks)) chk.subChecks = [];
+      if (chk.subChecks.length === 0) {
+        const seed = parseFormattedNumber(chk.amount) || '';
+        chk.subChecks = [seed, ''];
+        syncCheckSubTotal(chk);
+      } else {
+        chk.subChecks.push('');
+        syncCheckSubTotal(chk);
+      }
+      persistDayData(d);
+      renderChecks(d);
+      recalc();
+    }
+
+    function updateSubCheckValue(checkIdx, subIdx, rawVal) {
+      const d = getCurrentDayData();
+      const chk = d.checks[checkIdx];
+      if (!chk || !Array.isArray(chk.subChecks)) return;
+      chk.subChecks[subIdx] = rawVal;
+      syncCheckSubTotal(chk);
+      persistDayData(d);
+      const mainInput = document.getElementById(`checkMainAmt_${checkIdx}`);
+      if (mainInput && document.activeElement !== mainInput) {
+        mainInput.value = formatCommaInput(chk.amount);
+      }
+      updateCheckSplitLive(checkIdx, d);
+      recalc();
+    }
+
+    function removeSubCheckValue(checkIdx, subIdx) {
+      const d = getCurrentDayData();
+      const chk = d.checks[checkIdx];
+      if (!chk || !Array.isArray(chk.subChecks)) return;
+      chk.subChecks.splice(subIdx, 1);
+      if (chk.subChecks.length === 1) {
+        chk.amount = parseFormattedNumber(chk.subChecks[0]) || '';
+        chk.subChecks = [];
+      } else if (chk.subChecks.length > 1) {
+        syncCheckSubTotal(chk);
+      } else {
+        chk.amount = '';
+      }
+      syncCheckSubTotal(chk);
+      persistDayData(d);
+      renderChecks(d);
+      recalc();
+    }
+
+    function updateCheckSplitPart(checkIdx, side, rawVal) {
+      const d = getCurrentDayData();
+      if (isDayLocked(d)) return;
+      const chk = d.checks[checkIdx];
+      if (!chk) return;
+      if (Array.isArray(chk.subChecks) && chk.subChecks.length > 0) {
+        syncCheckSubTotal(chk);
+      }
+
+      const shamInput = document.getElementById(`checkShamPart_${checkIdx}`);
+      const cashInput = document.getElementById(`checkCashRem_${checkIdx}`);
+      const totalAmt = Math.max(0, parseFloat(parseFormattedNumber(chk.amount)) || 0);
+
+      if (side === 'sham') {
+        chk.lastEditedSplit = 'sham';
+        const effectiveRaw = (rawVal !== undefined && rawVal !== null)
+          ? rawVal
+          : (shamInput ? shamInput.value : '');
+        const cleanedSham = parseFormattedNumber(effectiveRaw);
+        let shamNum = Math.max(0, parseFloat(cleanedSham) || 0);
+        let cashNum = 0;
+        let cappedMsg = '';
+
+        if (shamNum > totalAmt) {
+          shamNum = totalAmt;
+          cashNum = 0;
+          cappedMsg = 'تجاوزت قيمة «شام كاش» المبلغ؛ تم تثبيتها عند الحد الأعلى وتصفير «نقداً».';
+        } else {
+          cashNum = Math.max(0, totalAmt - shamNum);
+        }
+
+        chk.shamPart = cleanedSham === '' ? '' : String(Math.round(shamNum));
+        chk.cashPart = String(Math.round(cashNum));
+        persistDayData(d);
+
+        if (shamInput && cleanedSham !== '') {
+          const formattedSham = formatCommaInput(chk.shamPart);
+          if (shamInput.value !== formattedSham) {
+            shamInput.value = formattedSham;
+          }
+        }
+        if (cashInput && document.activeElement !== cashInput) {
+          cashInput.value = formatCommaInput(String(Math.round(cashNum)));
+        }
+        setSplitCapAlert(checkIdx, Boolean(cappedMsg), cappedMsg);
+      } else if (side === 'cash') {
+        chk.lastEditedSplit = 'cash';
+        const effectiveRaw = (rawVal !== undefined && rawVal !== null)
+          ? rawVal
+          : (cashInput ? cashInput.value : '');
+        const cleanedCash = parseFormattedNumber(effectiveRaw);
+        let cashNum = Math.max(0, parseFloat(cleanedCash) || 0);
+        let shamNum = 0;
+        let cappedMsg = '';
+
+        if (cashNum > totalAmt) {
+          cashNum = totalAmt;
+          shamNum = 0;
+          cappedMsg = 'تجاوزت قيمة «نقداً» المبلغ؛ تم تثبيتها عند الحد الأعلى وتصفير «شام كاش».';
+        } else {
+          shamNum = Math.max(0, totalAmt - cashNum);
+        }
+
+        chk.cashPart = cleanedCash === '' ? '' : String(Math.round(cashNum));
+        chk.shamPart = String(Math.round(shamNum));
+        persistDayData(d);
+
+        if (cashInput && cleanedCash !== '') {
+          const formattedCash = formatCommaInput(chk.cashPart);
+          if (cashInput.value !== formattedCash) {
+            cashInput.value = formattedCash;
+          }
+        }
+        if (shamInput && document.activeElement !== shamInput) {
+          shamInput.value = formatCommaInput(String(Math.round(shamNum)));
+        }
+        setSplitCapAlert(checkIdx, Boolean(cappedMsg), cappedMsg);
+      }
+
+      recalc();
+    }
+
+    function updateCheckShamPart(checkIdx, rawSham) {
+      updateCheckSplitPart(checkIdx, 'sham', rawSham);
+    }
+
+    function updateCheckCashPart(checkIdx, rawCash) {
+      updateCheckSplitPart(checkIdx, 'cash', rawCash);
+    }
+
+    function updateCheckSplitLive(checkIdx, d, cappedMsg) {
+      const chk = d.checks[checkIdx];
+      if (!chk) return;
+      if (Array.isArray(chk.subChecks) && chk.subChecks.length > 0) {
+        syncCheckSubTotal(chk);
+      }
+      const vals = getCheckSplitValues(chk);
+      const shamEl = document.getElementById(`checkShamPart_${checkIdx}`);
+      const cashRemEl = document.getElementById(`checkCashRem_${checkIdx}`);
+
+      if (shamEl && document.activeElement !== shamEl) {
+        shamEl.value = chk.shamPart === '' && chk.lastEditedSplit !== 'cash'
+          ? ''
+          : formatCommaInput(String(vals.shamNum));
+      }
+      if (cashRemEl && document.activeElement !== cashRemEl) {
+        cashRemEl.value = chk.cashPart === '' && chk.lastEditedSplit === 'cash'
+          ? ''
+          : formatCommaInput(String(vals.cashNum));
+      }
+      if (cappedMsg !== undefined) {
+        setSplitCapAlert(checkIdx, Boolean(cappedMsg), cappedMsg);
+      }
+    }
+
+    function addReceiptRow() {
+      const d = getCurrentDayData();
+      if (isDayLocked(d)) return;
+      d.receipts.unshift({ amount: '', note: 'نقداً' });
+      persistDayData(d);
+      renderReceipts(d);
+      recalc();
+      const firstAmt = document.querySelector('#receiptsBody tr:first-child input[type="text"]');
+      if (firstAmt) firstAmt.focus();
+    }
+
+    function removeReceiptRow(idx) {
+      if (isDayLocked(getCurrentDayData())) return;
+      const d = getCurrentDayData();
+      const rec = d.receipts[idx] || {};
+      const numVal = parseFormattedNumber(rec.amount);
+      const amtText = numVal ? `${numVal.toLocaleString('en-US')} SP` : 'بدون مبلغ';
+      if (!confirm(`هل أنت متأكد من حذف طلب الإيداع رقم (${idx + 1}) بقيمة (${amtText})؟`)) return;
+      d.receipts.splice(idx, 1);
+      persistDayData(d);
+      renderReceipts(d);
+      recalc();
+    }
+
+    function updateReceiptField(idx, field, val) {
+      const d = getCurrentDayData();
+      d.receipts[idx][field] = val;
+      persistDayData(d);
+      recalc();
+    }
+
+    function saveAndRecalc() {
+      const d = getCurrentDayData();
+      if (isDayLocked(d)) return;
+      d.initBalance = document.getElementById('initBalance').value;
+      d.dayNotes = document.getElementById('dayNotes').value;
+      persistDayData(d);
+      recalc();
+    }
+
+    function renderFundingTable(d) {
+      const tbody = document.getElementById('fundingTableBody');
+      tbody.innerHTML = FUNDING_ROWS.map((r, rIdx) => {
+        const rDenoms = d.funding[r.id] || emptyDenoms();
+        const rTot = calcDenomsTotal(rDenoms);
+        const displayName = r.isMain ? r.label : ((d.cashierLabels && d.cashierLabels[r.id]) || r.label);
+        const nameCellContent = r.isMain
+          ? `${displayName}${r.tag ? `<span class="main-sub-badge">${r.tag}</span>` : ''}`
+          : `<div class="cashier-name-box">
+               <span class="cashier-name-text" onclick="renameCashier('${r.id}')">${displayName}</span>
+               <button type="button" class="rename-btn" onclick="renameCashier('${r.id}')" title="تعديل أمين الصندوق">✏️</button>
+             </div>`;
+
+        const cells = DENOMS.map(denom => `
+          <td>
+            <input
+              type="number"
+              step="any"
+              min="0"
+              class="num-ltr"
+              placeholder="0"
+              value="${rDenoms[denom] ?? ''}"
+              oninput="updateFundingCell('${r.id}', ${denom}, this.value, ${rIdx})"
+            />
+          </td>
+        `).join('');
+
+        return `
+          <tr>
+            <td class="name-col">
+              ${nameCellContent}
+            </td>
+            ${cells}
+            <td class="row-sum-cell" id="funding_tot_${rIdx}">${Math.round(rTot).toLocaleString('en-US')}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderShamTable(d) {
+      const tbody = document.getElementById('shamTableBody');
+      const cashiersHtml = DEFAULT_CASHIERS.map((defaultName, pIdx) => {
+        const key = `cashier_${pIdx}`;
+        const displayName = (d.cashierLabels && d.cashierLabels[key]) || defaultName;
+        const pDenoms = d.shamCash[key] || emptyDenoms();
+        const pLinkedTot = calcDenomsTotal(pDenoms);
+        const pManualVal = (d.shamManual && d.shamManual[key]) ?? '';
+
+        return `
+          <tr>
+            <td class="name-col">
+              <div class="cashier-name-box">
+                <span class="cashier-name-text" onclick="renameCashier('${key}')">${displayName}</span>
+                <button type="button" class="rename-btn" onclick="renameCashier('${key}')" title="تعديل أمين الصندوق">✏️</button>
+              </div>
+            </td>
+            <td>
+              <input
+                type="number"
+                step="any"
+                min="0"
+                class="num-ltr"
+                placeholder="0"
+                value="${pDenoms[500] ?? ''}"
+                oninput="updateShamCell('${key}', 500, this.value, ${pIdx})"
+              />
+            </td>
+            <td class="sham-sum-cell" id="sham_linked_${pIdx}">${Math.round(pLinkedTot).toLocaleString('en-US')}</td>
+            <td>
+              <input
+                type="text"
+                inputmode="decimal"
+                class="num-ltr"
+                placeholder="إدخال يدوي"
+                value="${escapeAttr(formatCommaInput(pManualVal))}"
+                oninput="onFormattedManualInput(this, (raw) => updateShamManual('${key}', raw))"
+                onblur="formatInputElement(this)"
+              />
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const mdDenoms = (d.shamCash && d.shamCash.main_delivered) || emptyDenoms();
+      const mdLinkedTot = calcDenomsTotal(mdDenoms);
+      const mdManualVal = (d.shamManual && d.shamManual.main_delivered) ?? '';
+
+      const mainDeliveredRowHtml = `
+        <tr style="background:rgba(220,38,38,0.04);">
+          <td class="name-col" style="color:#b91c1c;">
+            <span>الرئيسي مسلمة</span>
+          </td>
+          <td>
+            <input
+              type="number"
+              step="any"
+              min="0"
+              class="num-ltr"
+              placeholder="0"
+              value="${mdDenoms[500] ?? ''}"
+              oninput="updateShamCell('main_delivered', 500, this.value, 'main_delivered')"
+            />
+          </td>
+          <td class="sham-sum-cell" id="sham_linked_main_delivered" style="color:#b91c1c;">${mdLinkedTot > 0 ? '-' + Math.round(mdLinkedTot).toLocaleString('en-US') : '0'}</td>
+          <td style="color:var(--muted); font-weight:800;">—</td>
+        </tr>
+      `;
+
+      tbody.innerHTML = cashiersHtml + mainDeliveredRowHtml;
+    }
+
+    function renderChecks(d) {
+      const tbody = document.getElementById('checksBody');
+      if (!d.checks.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="color:var(--muted); padding:12px;">لا توجد طلبات سحب. اضغط "+".</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = d.checks.map((c, idx) => {
+        const subs = Array.isArray(c.subChecks) ? c.subChecks : [];
+        const hasSubs = subs.length > 0;
+        if (hasSubs) {
+          syncCheckSubTotal(c);
+        }
+        const allowedNotes = ['نقداً', 'شام كاش', 'شام كاش + نقداً'];
+        const noteVal = allowedNotes.includes(c.note) ? c.note : 'نقداً';
+        const splitVals = getCheckSplitValues(c);
+        const shamDisplayVal = (c.shamPart === '' && c.lastEditedSplit !== 'cash')
+          ? ''
+          : formatCommaInput(String(splitVals.shamNum));
+        const cashDisplayVal = (c.cashPart === '' && c.lastEditedSplit === 'cash')
+          ? ''
+          : formatCommaInput(String(splitVals.cashNum));
+
+        const subChecksHtml = hasSubs ? `
+          <div class="subchecks-box">
+            ${subs.map((sVal, sIdx) => `
+              <div class="subcheck-row">
+                <span>${sIdx + 1}</span>
+                <input
+                  type="text"
+                  inputmode="decimal"
+                  class="num-ltr"
+                  value="${escapeAttr(formatCommaInput(sVal ?? ''))}"
+                  placeholder="0"
+                  oninput="onFormattedManualInput(this, (raw) => updateSubCheckValue(${idx}, ${sIdx}, raw))"
+                  onchange="onFormattedManualInput(this, (raw) => updateSubCheckValue(${idx}, ${sIdx}, raw))"
+                  onblur="formatInputElement(this)"
+                />
+                <button type="button" class="btn btn-danger" style="padding:2px 6px; font-size:0.74rem;" onclick="removeSubCheckValue(${idx}, ${sIdx})" title="حذف">×</button>
+              </div>
+            `).join('')}
+          </div>
+        ` : '';
+
+        const splitBoxHtml = noteVal === 'شام كاش + نقداً' ? `
+          <div class="split-note-box">
+            <div class="split-field-row">
+              <label for="checkShamPart_${idx}">شام كاش</label>
+              <input
+                type="text"
+                inputmode="decimal"
+                id="checkShamPart_${idx}"
+                class="num-ltr"
+                value="${escapeAttr(shamDisplayVal)}"
+                placeholder="0"
+                oninput="onFormattedManualInput(this, (raw) => updateCheckShamPart(${idx}, raw))"
+                onchange="onFormattedManualInput(this, (raw) => updateCheckShamPart(${idx}, raw))"
+                onblur="formatInputElement(this); updateCheckShamPart(${idx}, this.value)"
+              />
+            </div>
+            <div class="split-field-row">
+              <label for="checkCashRem_${idx}">نقداً</label>
+              <input
+                type="text"
+                inputmode="decimal"
+                id="checkCashRem_${idx}"
+                class="num-ltr split-cash-input"
+                value="${escapeAttr(cashDisplayVal)}"
+                placeholder="0"
+                oninput="onFormattedManualInput(this, (raw) => updateCheckCashPart(${idx}, raw))"
+                onchange="onFormattedManualInput(this, (raw) => updateCheckCashPart(${idx}, raw))"
+                onblur="formatInputElement(this); updateCheckCashPart(${idx}, this.value)"
+              />
+            </div>
+            <div id="checkSplitAlert_${idx}" class="split-cap-alert" style="display:none;"></div>
+          </div>
+        ` : '';
+
+        return `
+        <tr>
+          <td style="font-weight:800; color:var(--muted);">${idx + 1}</td>
+          <td>
+            <div class="check-amount-wrap">
+              <input
+                type="text"
+                inputmode="decimal"
+                id="checkMainAmt_${idx}"
+                class="num-ltr main-check-amount"
+                value="${escapeAttr(formatCommaInput(c.amount ?? ''))}"
+                placeholder=""
+                ${hasSubs ? 'readonly style="background:rgba(37,99,235,0.08); border-color:#93c5fd; font-weight:900;" title="مجموع المبالغ الفرعية"' : ''}
+                oninput="onFormattedManualInput(this, (raw) => updateCheckField(${idx}, 'amount', raw))"
+                onblur="formatInputElement(this)"
+                onkeydown="if (event.key === 'Enter' && !this.readOnly) { event.preventDefault(); addCheckRow(); }"
+              />
+              <button type="button" class="btn btn-primary check-plus-btn" onclick="toggleSubChecks(${idx})" title="إضافة مبلغ آخر لهذا الطلب">+</button>
+            </div>
+            ${subChecksHtml}
+          </td>
+          <td>
+            <select onchange="updateCheckField(${idx}, 'note', this.value)">
+              <option value="نقداً" ${noteVal === 'نقداً' ? 'selected' : ''}>نقداً</option>
+              <option value="شام كاش" ${noteVal === 'شام كاش' ? 'selected' : ''}>شام كاش</option>
+              <option value="شام كاش + نقداً" ${noteVal === 'شام كاش + نقداً' ? 'selected' : ''}>شام كاش + نقداً</option>
+            </select>
+            ${splitBoxHtml}
+          </td>
+          <td><button class="btn btn-danger" onclick="removeCheckRow(${idx})">×</button></td>
+        </tr>
+      `}).join('');
+    }
+
+    function renderReceipts(d) {
+      const tbody = document.getElementById('receiptsBody');
+      if (!d.receipts.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="color:var(--muted); padding:12px;">لا توجد طلبات إيداع. اضغط "+".</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = d.receipts.map((r, idx) => {
+        const noteVal = (r.note === 'شام كاش') ? 'شام كاش' : 'نقداً';
+        return `
+        <tr>
+          <td style="font-weight:800; color:var(--muted);">${idx + 1}</td>
+          <td>
+            <input
+              type="text"
+              inputmode="decimal"
+              class="num-ltr"
+              value="${escapeAttr(formatCommaInput(r.amount ?? ''))}"
+              placeholder=""
+              oninput="onFormattedManualInput(this, (raw) => updateReceiptField(${idx}, 'amount', raw))"
+              onblur="formatInputElement(this)"
+              onkeydown="if (event.key === 'Enter') { event.preventDefault(); addReceiptRow(); }"
+            />
+          </td>
+          <td>
+            <select onchange="updateReceiptField(${idx}, 'note', this.value)">
+              <option value="نقداً" ${noteVal === 'نقداً' ? 'selected' : ''}>نقداً</option>
+              <option value="شام كاش" ${noteVal === 'شام كاش' ? 'selected' : ''}>شام كاش</option>
+            </select>
+          </td>
+          <td><button class="btn btn-danger" onclick="removeReceiptRow(${idx})">×</button></td>
+        </tr>
+      `}).join('');
+    }
+
+    function computeDayMetrics(d) {
+      const initBal = parseFloat(parseFormattedNumber(d.initBalance)) || 0;
+
+      const fundTotals = { 500: 0, 200: 0, 100: 0, 50: 0, 25: 0, 10: 0 };
+      const fundKrouzTotals = { 500: 0, 200: 0, 100: 0, 50: 0, 25: 0, 10: 0 };
+      let fundingSum = 0;
+      let fundingKrouzSum = 0;
+      const fundingRowsSummary = [];
+
+      const fundExclMain1Krouz = { 500: 0, 200: 0, 100: 0, 50: 0, 25: 0, 10: 0 };
+      const fundExclMain1Amt = { 500: 0, 200: 0, 100: 0, 50: 0, 25: 0, 10: 0 };
+      let fundingExclMain1Sum = 0;
+
+      const fundExclMain2Krouz = { 500: 0, 200: 0, 100: 0, 50: 0, 25: 0, 10: 0 };
+      const fundExclMain2Amt = { 500: 0, 200: 0, 100: 0, 50: 0, 25: 0, 10: 0 };
+      let fundingExclMain2Sum = 0;
+
+      const fundExclMain1And2Krouz = { 500: 0, 200: 0, 100: 0, 50: 0, 25: 0, 10: 0 };
+      const fundExclMain1And2Amt = { 500: 0, 200: 0, 100: 0, 50: 0, 25: 0, 10: 0 };
+      let fundingExclMain1And2Sum = 0;
+
+      FUNDING_ROWS.forEach((r) => {
+        const rDenoms = d.funding[r.id] || {};
+        const rTot = calcDenomsTotal(rDenoms);
+        fundingSum += rTot;
+        const isMain1 = (r.id === 'main_1');
+        const isMain2 = (r.id === 'main_2');
+        if (!isMain1) fundingExclMain1Sum += rTot;
+        if (!isMain2) fundingExclMain2Sum += rTot;
+        if (!isMain1 && !isMain2) fundingExclMain1And2Sum += rTot;
+
+        const displayName = r.isMain
+          ? `${r.label}${r.tag ? ` (${r.tag})` : ''}`
+          : ((d.cashierLabels && d.cashierLabels[r.id]) || r.label);
+        if (rTot > 0) {
+          fundingRowsSummary.push({ name: displayName, total: rTot });
+        }
+
+        DENOMS.forEach(denom => {
+          const kVal = parseFloat(rDenoms[denom]) || 0;
+          const lineVal = kVal * 1000 * denom;
+          fundKrouzTotals[denom] += kVal;
+          fundingKrouzSum += kVal;
+          fundTotals[denom] += lineVal;
+          if (!isMain1) {
+            fundExclMain1Krouz[denom] += kVal;
+            fundExclMain1Amt[denom] += lineVal;
+          }
+          if (!isMain2) {
+            fundExclMain2Krouz[denom] += kVal;
+            fundExclMain2Amt[denom] += lineVal;
+          }
+          if (!isMain1 && !isMain2) {
+            fundExclMain1And2Krouz[denom] += kVal;
+            fundExclMain1And2Amt[denom] += lineVal;
+          }
+        });
+      });
+
+      let sham500Sum = 0;
+      let shamKrouzSum = 0;
+      let shamLinkedSum = 0;
+      let shamManualSum = 0;
+      const shamKrouzTotals = { 500: 0, 200: 0, 100: 0, 50: 0, 25: 0, 10: 0 };
+      const shamAmtTotals = { 500: 0, 200: 0, 100: 0, 50: 0, 25: 0, 10: 0 };
+      const shamRowsSummary = [];
+
+      DEFAULT_CASHIERS.forEach((defaultName, pIdx) => {
+        const key = `cashier_${pIdx}`;
+        const displayName = (d.cashierLabels && d.cashierLabels[key]) || defaultName;
+        const pDenoms = d.shamCash[key] || {};
+        const pTot = calcDenomsTotal(pDenoms);
+        const pMan = parseFloat(parseFormattedNumber(d.shamManual && d.shamManual[key])) || 0;
+        shamLinkedSum += pTot;
+        sham500Sum += (parseFloat(pDenoms[500]) || 0) * 1000 * 500;
+        DENOMS.forEach(denom => {
+          const kVal = parseFloat(pDenoms[denom]) || 0;
+          shamKrouzSum += kVal;
+          shamKrouzTotals[denom] += kVal;
+          shamAmtTotals[denom] += kVal * 1000 * denom;
+        });
+        shamManualSum += pMan;
+        if (pTot > 0 || pMan > 0) {
+          shamRowsSummary.push({ name: displayName, linked: pTot, manual: pMan });
+        }
+      });
+
+      const mdDenoms = (d.shamCash && d.shamCash.main_delivered) || {};
+      const mdLinkedAmt = Math.abs(calcDenomsTotal(mdDenoms));
+      const mdManualAmt = Math.abs(parseFloat(parseFormattedNumber(d.shamManual && d.shamManual.main_delivered)) || 0);
+      const md500Krouz = Math.abs(parseFloat(mdDenoms[500]) || 0);
+      sham500Sum -= md500Krouz * 1000 * 500;
+      DENOMS.forEach(denom => {
+        const kVal = Math.abs(parseFloat(mdDenoms[denom]) || 0);
+        shamKrouzSum -= kVal;
+        shamKrouzTotals[denom] -= kVal;
+        shamAmtTotals[denom] -= kVal * 1000 * denom;
+      });
+      shamLinkedSum -= mdLinkedAmt;
+      shamManualSum -= mdManualAmt;
+      if (mdLinkedAmt > 0 || mdManualAmt > 0) {
+        shamRowsSummary.push({ name: 'الرئيسي مسلمة', linked: -mdLinkedAmt, manual: -mdManualAmt });
+      }
+
+      let extraReceiptsSum = 0;
+      let receiptsCashSum = 0;
+      let receiptsShamSum = 0;
+      const receiptItems = [];
+      d.receipts.forEach((r, i) => {
+        const amt = parseFloat(parseFormattedNumber(r.amount)) || 0;
+        const note = (r.note === 'شام كاش') ? 'شام كاش' : 'نقداً';
+        extraReceiptsSum += amt;
+        if (note === 'شام كاش') receiptsShamSum += amt;
+        else receiptsCashSum += amt;
+        if (amt !== 0) {
+          receiptItems.push({ index: i + 1, amount: amt, note });
+        }
+      });
+
+      const totalReceipts = fundingSum + shamLinkedSum + extraReceiptsSum;
+
+      let totalPayments = 0;
+      let checksCashSum = 0;
+      let checksShamSum = 0;
+      const checkItems = [];
+      d.checks.forEach((c, i) => {
+        const subs = Array.isArray(c.subChecks) ? c.subChecks : [];
+        const amt = subs.length > 0
+          ? subs.reduce((acc, s) => acc + (parseFloat(parseFormattedNumber(s)) || 0), 0)
+          : (parseFloat(parseFormattedNumber(c.amount)) || 0);
+        const note = ['نقداً', 'شام كاش', 'شام كاش + نقداً'].includes(c.note) ? c.note : 'نقداً';
+        totalPayments += amt;
+        if (note === 'شام كاش') {
+          checksShamSum += amt;
+        } else if (note === 'شام كاش + نقداً') {
+          const split = getCheckSplitValues(Object.assign({}, c, { amount: String(amt) }));
+          checksShamSum += split.shamNum;
+          checksCashSum += split.cashNum;
+        } else {
+          checksCashSum += amt;
+        }
+        if (amt !== 0) {
+          checkItems.push({ index: i + 1, amount: amt, note });
+        }
+      });
+
+      const finalBalance = initBal + totalReceipts - totalPayments;
+
+      let paperTotal = 0;
+      const auditLines = [];
+      DENOMS.forEach(denom => {
+        const pcs = parseFloat(parseFormattedNumber(d.auditPieces && d.auditPieces[denom])) || 0;
+        const lineAmt = pcs * denom;
+        paperTotal += lineAmt;
+        auditLines.push({ denom, pcs, lineAmt });
+      });
+
+      const shamAppVal = parseFloat(parseFormattedNumber(d.shamAppBalance)) || 0;
+      const actualTotal = paperTotal + shamAppVal;
+      const diff = actualTotal - finalBalance;
+
+      return {
+        initBal,
+        fundTotals,
+        fundKrouzTotals,
+        fundingSum,
+        fundExclMain1Krouz,
+        fundExclMain1Amt,
+        fundingExclMain1Sum,
+        fundExclMain2Krouz,
+        fundExclMain2Amt,
+        fundingExclMain2Sum,
+        fundExclMain1And2Krouz,
+        fundExclMain1And2Amt,
+        fundingExclMain1And2Sum,
+        fundingKrouzSum,
+        fundingRowsSummary,
+        sham500Sum,
+        shamKrouzSum,
+        shamKrouzTotals,
+        shamAmtTotals,
+        shamLinkedSum,
+        shamManualSum,
+        shamRowsSummary,
+        extraReceiptsSum,
+        receiptsCashSum,
+        receiptsShamSum,
+        receiptItems,
+        totalReceipts,
+        totalPayments,
+        checksCashSum,
+        checksShamSum,
+        checkItems,
+        finalBalance,
+        paperTotal,
+        auditLines,
+        shamAppVal,
+        actualTotal,
+        diff
+      };
+    }
+
+    function recalc() {
+      const d = getCurrentDayData();
+      applyLockStateUI(d);
+      const m = computeDayMetrics(d);
+
+      FUNDING_ROWS.forEach((r, rIdx) => {
+        const rTot = calcDenomsTotal(d.funding[r.id] || {});
+        const rowTotEl = document.getElementById(`funding_tot_${rIdx}`);
+        if (rowTotEl) rowTotEl.textContent = Math.round(rTot).toLocaleString('en-US');
+      });
+
+      const fmtK = (n) => Number.isInteger(n) ? n.toLocaleString('en-US') : Number(n.toFixed(3)).toLocaleString('en-US');
+
+      DENOMS.forEach(denom => {
+        const kEl = document.getElementById(`colKrouz_${denom}`);
+        if (kEl) kEl.textContent = fmtK(m.fundKrouzTotals[denom]);
+        const el = document.getElementById(`colTot_${denom}`);
+        if (el) el.textContent = Math.round(m.fundTotals[denom]).toLocaleString('en-US');
+      });
+      const colKrouzAllEl = document.getElementById('colKrouz_all');
+      if (colKrouzAllEl) colKrouzAllEl.textContent = `${fmtK(m.fundingKrouzSum)} كروز`;
+      const colTotAllEl = document.getElementById('colTot_all');
+      if (colTotAllEl) colTotAllEl.textContent = Math.round(m.fundingSum).toLocaleString('en-US');
+      document.getElementById('totalFundingAll').textContent = Math.round(m.fundingSum).toLocaleString('en-US');
+
+      const modeSel = document.getElementById('preFundingModeSelect');
+      const fundMode = modeSel ? modeSel.value : 'all';
+      const isExcl1 = fundMode === 'excl_main_1';
+      const isExcl1And2 = fundMode === 'excl_main_1_2';
+      const chosenFundKrouz = isExcl1And2
+        ? m.fundExclMain1And2Krouz
+        : (isExcl1 ? m.fundExclMain1Krouz : m.fundKrouzTotals);
+      const chosenFundSum = isExcl1And2
+        ? m.fundingExclMain1And2Sum
+        : (isExcl1 ? m.fundingExclMain1Sum : m.fundingSum);
+
+      DENOMS.forEach(denom => {
+        const fK = chosenFundKrouz[denom] || 0;
+        const sK = m.shamKrouzTotals[denom] || 0;
+        const bothK = fK + sK;
+
+        const fCell = document.getElementById(`summaryFund_${denom}`);
+        if (fCell) fCell.textContent = fmtK(fK);
+
+        const sCell = document.getElementById(`summarySham_${denom}`);
+        if (sCell) sCell.textContent = fmtK(sK);
+
+        const bCell = document.getElementById(`summaryBoth_${denom}`);
+        if (bCell) bCell.textContent = fmtK(bothK);
+      });
+
+      const sumFundTotEl = document.getElementById('summaryFund_total');
+      if (sumFundTotEl) sumFundTotEl.textContent = Math.round(chosenFundSum).toLocaleString('en-US');
+
+      const sumShamTotEl = document.getElementById('summarySham_total');
+      if (sumShamTotEl) sumShamTotEl.textContent = Math.round(m.shamLinkedSum).toLocaleString('en-US');
+
+      const bothAmtTotal = chosenFundSum + m.shamLinkedSum;
+      const sumBothTotEl = document.getElementById('summaryBoth_total');
+      if (sumBothTotEl) sumBothTotEl.textContent = Math.round(bothAmtTotal).toLocaleString('en-US');
+
+      DEFAULT_CASHIERS.forEach((_, pIdx) => {
+        const key = `cashier_${pIdx}`;
+        const pTot = calcDenomsTotal(d.shamCash[key] || {});
+        const rowTotEl = document.getElementById(`sham_linked_${pIdx}`);
+        if (rowTotEl) rowTotEl.textContent = Math.round(pTot).toLocaleString('en-US');
+      });
+      const mdTot = Math.abs(calcDenomsTotal((d.shamCash && d.shamCash.main_delivered) || {}));
+      const mdRowTotEl = document.getElementById('sham_linked_main_delivered');
+      if (mdRowTotEl) mdRowTotEl.textContent = mdTot > 0 ? `-${Math.round(mdTot).toLocaleString('en-US')}` : '0';
+
+      const krouzFormatted = fmtK(m.shamKrouzSum);
+
+      const shamColKrouz500El = document.getElementById('shamColKrouz_500');
+      if (shamColKrouz500El) shamColKrouz500El.textContent = krouzFormatted;
+
+      const shamColKrouzAllEl = document.getElementById('shamColKrouz_all');
+      if (shamColKrouzAllEl) shamColKrouzAllEl.textContent = `${krouzFormatted} كروز`;
+
+      const shamCol500El = document.getElementById('shamColTot_500');
+      if (shamCol500El) shamCol500El.textContent = Math.round(m.sham500Sum).toLocaleString('en-US');
+
+      const shamColLinkedEl = document.getElementById('shamColTot_linked');
+      if (shamColLinkedEl) shamColLinkedEl.textContent = Math.round(m.shamLinkedSum).toLocaleString('en-US');
+
+      const shamColManualEl = document.getElementById('shamColTot_manual');
+      if (shamColManualEl) shamColManualEl.textContent = Math.round(m.shamManualSum).toLocaleString('en-US');
+
+      const totalShamKrouzEl = document.getElementById('totalShamKrouz');
+      if (totalShamKrouzEl) totalShamKrouzEl.textContent = `${krouzFormatted} كروز`;
+
+      const totalShamLinkedEl = document.getElementById('totalShamLinked');
+      if (totalShamLinkedEl) totalShamLinkedEl.textContent = formatSP(m.shamLinkedSum);
+      const totalShamManualEl = document.getElementById('totalShamManual');
+      if (totalShamManualEl) totalShamManualEl.textContent = formatSP(m.shamManualSum);
+
+      const shamChecksEl = document.getElementById('totalShamChecks');
+      if (shamChecksEl) shamChecksEl.textContent = formatSP(m.checksShamSum);
+
+      const topChecksCashEl = document.getElementById('topChecksCash');
+      if (topChecksCashEl) topChecksCashEl.textContent = formatSP(m.checksCashSum);
+
+      const topChecksShamEl = document.getElementById('topChecksSham');
+      if (topChecksShamEl) topChecksShamEl.textContent = formatSP(m.checksShamSum);
+
+      const topReceiptsCashEl = document.getElementById('topReceiptsCash');
+      if (topReceiptsCashEl) topReceiptsCashEl.textContent = formatSP(m.receiptsCashSum);
+
+      const topReceiptsShamEl = document.getElementById('topReceiptsSham');
+      if (topReceiptsShamEl) topReceiptsShamEl.textContent = formatSP(m.receiptsShamSum);
+
+      const checksCount = Array.isArray(d.checks)
+        ? d.checks.reduce((acc, c) => {
+            const subs = Array.isArray(c.subChecks) ? c.subChecks : [];
+            if (subs.length > 0) {
+              return acc + subs.filter(s => (parseFloat(parseFormattedNumber(s)) || 0) > 0).length;
+            }
+            return acc + ((parseFloat(parseFormattedNumber(c.amount)) || 0) > 0 ? 1 : 0);
+          }, 0)
+        : 0;
+
+      const receiptsCount = Array.isArray(d.receipts)
+        ? d.receipts.filter(r => (parseFloat(parseFormattedNumber(r.amount)) || 0) > 0).length
+        : 0;
+
+      const vaultChecksCountEl = document.getElementById('vaultChecksCount');
+      if (vaultChecksCountEl) vaultChecksCountEl.textContent = checksCount.toLocaleString('en-US');
+
+      const vaultReceiptsCountEl = document.getElementById('vaultReceiptsCount');
+      if (vaultReceiptsCountEl) vaultReceiptsCountEl.textContent = receiptsCount.toLocaleString('en-US');
+
+      document.getElementById('kpiInit').textContent = formatSP(m.initBal);
+      document.getElementById('kpiReceipts').textContent = `+${formatSP(m.totalReceipts)}`;
+      document.getElementById('kpiPayments').textContent = `-${formatSP(m.totalPayments)}`;
+
+      const finalEl = document.getElementById('kpiFinal');
+      finalEl.textContent = formatSP(m.finalBalance);
+      finalEl.style.color = m.finalBalance >= 0 ? '#38bdf8' : '#f87171';
+
+      m.auditLines.forEach(item => {
+        const lineEl = document.getElementById(`auditLine_${item.denom}`);
+        if (lineEl) lineEl.textContent = formatSP(item.lineAmt);
+      });
+
+      const paperEl = document.getElementById('paperBalanceTotal');
+      if (paperEl) paperEl.textContent = formatSP(m.paperTotal);
+
+      const actualEl = document.getElementById('actualTotalDisplay');
+      if (actualEl) actualEl.textContent = formatSP(m.actualTotal);
+
+      const statusEl = document.getElementById('auditStatusText');
+      const diffEl = document.getElementById('auditDiffValue');
+      const boxEl = document.getElementById('auditResultBox');
+
+      const badgeEl = document.getElementById('auditDiffBadge');
+      if (statusEl && diffEl && boxEl) {
+        const roundedDiff = Math.round(m.diff);
+        if (roundedDiff === 0) {
+          statusEl.textContent = 'الجرد صحيح ومطابق تماماً';
+          statusEl.style.color = '#047857';
+          diffEl.textContent = '0 SP';
+          diffEl.style.color = '#047857';
+          boxEl.style.background = '#ecfdf5';
+          boxEl.style.borderColor = '#6ee7b7';
+          if (badgeEl) { badgeEl.style.background = '#d1fae5'; badgeEl.style.borderColor = '#6ee7b7'; }
+        } else if (roundedDiff > 0) {
+          statusEl.textContent = 'يوجد زيادة في الجرد';
+          statusEl.style.color = '#1d4ed8';
+          diffEl.textContent = `+${formatSP(roundedDiff)}`;
+          diffEl.style.color = '#1d4ed8';
+          boxEl.style.background = '#eff6ff';
+          boxEl.style.borderColor = '#93c5fd';
+          if (badgeEl) { badgeEl.style.background = '#dbeafe'; badgeEl.style.borderColor = '#93c5fd'; }
+        } else {
+          statusEl.textContent = 'يوجد نقص في الجرد';
+          statusEl.style.color = '#b91c1c';
+          diffEl.textContent = `-${formatSP(Math.abs(roundedDiff))}`;
+          diffEl.style.color = '#b91c1c';
+          boxEl.style.background = '#fef2f2';
+          boxEl.style.borderColor = '#fca5a5';
+          if (badgeEl) { badgeEl.style.background = '#fee2e2'; badgeEl.style.borderColor = '#fca5a5'; }
+        }
+      }
+    
+      updateRolloverCheckUI(d);
+    
+      updateLiveAnomalyUI(d, m);
+}
+
+    function getPreviousDayKeyForRollover(store, dateStr) {
+      if (!store || typeof store !== 'object') return null;
+      const keys = Object.keys(store).filter(k => k < dateStr).sort();
+      return keys.length > 0 ? keys[keys.length - 1] : null;
+    }
+
+    function calcDayAuditAndShamAppTotal(dayObj) {
+      if (!dayObj || typeof dayObj !== 'object') return 0;
+      let auditSum = 0;
+      const pieces = dayObj.auditPieces || {};
+      DENOMS.forEach(denom => {
+        const cnt = parseFloat(parseFormattedNumber(pieces[denom])) || 0;
+        auditSum += cnt * Number(denom);
+      });
+      const shamApp = parseFloat(parseFormattedNumber(dayObj.shamAppBalance)) || 0;
+      return auditSum + shamApp;
+    }
+
+    function updateRolloverCheckUI(d) {
+      const card = document.getElementById('rolloverCheckCard');
+      const statusEl = document.getElementById('rolloverCheckStatusText');
+      const badgeEl = document.getElementById('rolloverDiffBadge');
+      if (!card || !statusEl || !badgeEl || typeof loadStore !== 'function') return;
+
+      const store = loadStore();
+      const prevKey = getPreviousDayKeyForRollover(store, currentDate);
+      if (!prevKey) {
+        card.style.display = 'none';
+        return;
+      }
+
+      const prevDay = store[prevKey];
+      const prevClosing = calcDayAuditAndShamAppTotal(prevDay);
+      const currInit = parseFloat(parseFormattedNumber(d && d.initBalance)) || 0;
+      const diff = Math.round(currInit - prevClosing);
+
+      card.style.display = 'block';
+      if (diff === 0) {
+        card.style.background = '#ecfdf5';
+        card.style.borderColor = '#6ee7b7';
+        statusEl.style.color = '#065f46';
+        statusEl.textContent = `مطابقة التدوير مع نهاية ${prevKey} صحيحة تماماً`;
+        badgeEl.textContent = '0';
+        badgeEl.style.color = '#047857';
+      } else if (diff > 0) {
+        card.style.background = '#fffbeb';
+        card.style.borderColor = '#fcd34d';
+        statusEl.style.color = '#92400e';
+        statusEl.textContent = `فرق تدوير عن نهاية ${prevKey} (${formatSP(prevClosing)}):`;
+        badgeEl.textContent = `+${formatSP(diff)}`;
+        badgeEl.style.color = '#b45309';
+      } else {
+        card.style.background = '#fef2f2';
+        card.style.borderColor = '#fca5a5';
+        statusEl.style.color = '#991b1b';
+        statusEl.textContent = `نقص تدوير عن نهاية ${prevKey} (${formatSP(prevClosing)}):`;
+        badgeEl.textContent = `-${formatSP(Math.abs(diff))}`;
+        badgeEl.style.color = '#b91c1c';
+      }
+    }
+
+    function copyQuickDailySummary() {
+      const d = getCurrentDayData();
+      const m = computeDayMetrics(d);
+      const store = typeof loadStore === 'function' ? loadStore() : {};
+      const prevKey = getPreviousDayKeyForRollover(store, currentDate);
+      const prevClosing = prevKey ? calcDayAuditAndShamAppTotal(store[prevKey]) : null;
+      const rolloverDiff = prevClosing !== null ? Math.round((parseFloat(parseFormattedNumber(d.initBalance)) || 0) - prevClosing) : null;
+
+      let auditPiecesSum = 0;
+      DENOMS.forEach(denom => {
+        const cnt = parseFloat(parseFormattedNumber(d.auditPieces && d.auditPieces[denom])) || 0;
+        auditPiecesSum += cnt * Number(denom);
+      });
+      const shamApp = parseFloat(parseFormattedNumber(d.shamAppBalance)) || 0;
+
+      const checksList = Array.isArray(d.checks) ? d.checks : [];
+      const checksTotal = checksList.reduce((acc, c) => acc + (parseFloat(parseFormattedNumber(c.amount)) || 0), 0);
+      const receiptsList = Array.isArray(d.receipts) ? d.receipts : [];
+      const receiptsTotal = receiptsList.reduce((acc, r) => acc + (parseFloat(parseFormattedNumber(r.amount)) || 0), 0);
+
+      const lines = [
+        `📊 *ملخص يوم ${currentDate}* (${d.isLocked ? 'مقفل' : 'مفتوح'})`,
+        `• الرصيد الابتدائي: *${formatSP(m.initBal)}*`,
+        `• مجموع الجرد الورقي: *${formatSP(auditPiecesSum)}*`,
+        `• رصيد برنامج شام كاش: *${formatSP(shamApp)}*`,
+        `• إجمالي الجرد + شام كاش: *${formatSP(auditPiecesSum + shamApp)}*`,
+        `• إجمالي التغذية: *${formatSP(m.fundingSum || 0)}*`,
+        `• السحب (${checksList.length}): *${formatSP(checksTotal)}*`,
+        `• الإيصالات: *${formatSP(receiptsTotal)}*`
+      ];
+
+      if (prevKey && rolloverDiff !== null) {
+        const diffLabel = rolloverDiff === 0
+          ? 'مطابق (0)'
+          : (rolloverDiff > 0 ? `+${formatSP(rolloverDiff)}` : `-${formatSP(Math.abs(rolloverDiff))}`);
+        lines.push(`• تدوير اليوم السابق (${prevKey}): *${diffLabel}*`);
+      }
+
+      const textToCopy = lines.join('\n');
+      const onDone = () => {
+        const lbl = document.getElementById('copyDailyQuickSummaryLabel');
+        if (lbl) {
+          const prevTxt = lbl.textContent;
+          lbl.textContent = 'تم النسخ ✓';
+          setTimeout(() => { lbl.textContent = prevTxt; }, 1400);
+        }
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy).then(onDone).catch(() => {
+          if (typeof fallbackCopyText === 'function') fallbackCopyText(textToCopy, onDone);
+        });
+      } else if (typeof fallbackCopyText === 'function') {
+        fallbackCopyText(textToCopy, onDone);
+      }
+    }
+
+    function collectLiveDayAnomalies(d, m) {
+      const alerts = [];
+      if (!d) return alerts;
+
+      const checks = Array.isArray(d.checks) ? d.checks : [];
+      checks.forEach((c, idx) => {
+        const subs = Array.isArray(c.subChecks) ? c.subChecks : [];
+        const mainAmt = parseFloat(parseFormattedNumber(c.amount)) || 0;
+        if (subs.length > 0) {
+          const subSum = subs.reduce((acc, s) => acc + (parseFloat(parseFormattedNumber(s)) || 0), 0);
+          if (Math.round(subSum - mainAmt) !== 0) {
+            alerts.push(`طلب #${idx + 1}: مجموع المبالغ الفرعية (${formatSP(subSum)}) لا يساوي المبلغ الأساسي (${formatSP(mainAmt)}).`);
+          }
+        }
+        const shamPart = parseFloat(parseFormattedNumber(c.shamPart)) || 0;
+        const cashPart = parseFloat(parseFormattedNumber(c.cashPart)) || 0;
+        if (shamPart > mainAmt && mainAmt > 0) {
+          alerts.push(`طلب #${idx + 1}: قيمة شام كاش (${formatSP(shamPart)}) تتجاوز المبلغ (${formatSP(mainAmt)}).`);
+        }
+        if (cashPart > mainAmt && mainAmt > 0) {
+          alerts.push(`طلب #${idx + 1}: قيمة نقداً (${formatSP(cashPart)}) تتجاوز المبلغ (${formatSP(mainAmt)}).`);
+        }
+        if (mainAmt < 0 || shamPart < 0 || cashPart < 0) {
+          alerts.push(`طلب #${idx + 1}: توجد قيمة سالبة في المبلغ.`);
+        }
+      });
+
+      const receipts = Array.isArray(d.receipts) ? d.receipts : [];
+      receipts.forEach((r, idx) => {
+        const rAmt = parseFloat(parseFormattedNumber(r.amount)) || 0;
+        if (rAmt < 0) {
+          alerts.push(`إيداع #${idx + 1}: توجد قيمة سالبة (${formatSP(rAmt)}).`);
+        }
+      });
+
+      if (d.auditPieces) {
+        DENOMS.forEach(denom => {
+          const pcs = parseFloat(parseFormattedNumber(d.auditPieces[denom])) || 0;
+          if (pcs < 0) {
+            alerts.push(`الجرد الورقي فئة ${denom}: عدد القطع سالب (${pcs}).`);
+          }
+        });
+      }
+
+      if (m && m.shamManualSum < 0) {
+        alerts.push(`شام كاش (يدوي): المجموع الإجمالي سالب (${formatSP(m.shamManualSum)}).`);
+      }
+
+      return alerts;
+    }
+
+    function updateLiveAnomalyUI(d, m) {
+      const box = document.getElementById('liveAnomalyAlertBox');
+      const listEl = document.getElementById('liveAnomalyAlertList');
+      if (!box || !listEl) return;
+
+      const alerts = collectLiveDayAnomalies(d, m);
+      if (!alerts.length) {
+        box.style.display = 'none';
+        listEl.innerHTML = '';
+        return;
+      }
+
+      box.style.display = 'block';
+      listEl.innerHTML = alerts.map(a => `<div style="margin-bottom:3px;">⚠️ ${escapeAttr(a)}</div>`).join('');
+    }
+
+
+
+    function buildWhatsAppSummaryText(d, m) {
+      const roundedDiff = Math.round(m.diff);
+      let statusLine = 'الجرد صحيح ومطابق تماماً';
+      if (roundedDiff > 0) {
+        statusLine = `زيادة في الجرد: +${formatSP(roundedDiff)}`;
+      } else if (roundedDiff < 0) {
+        statusLine = `نقص في الجرد: -${formatSP(Math.abs(roundedDiff))}`;
+      }
+
+      const fmtK = (n) => Number.isInteger(n) ? n.toLocaleString('en-US') : Number(n.toFixed(3)).toLocaleString('en-US');
+      const modeSel = document.getElementById('preFundingModeSelect');
+      const fundMode = modeSel ? modeSel.value : 'all';
+      const isExcl1 = fundMode === 'excl_main_1';
+      const isExcl1And2 = fundMode === 'excl_main_1_2';
+      const chosenFundKrouz = isExcl1And2
+        ? m.fundExclMain1And2Krouz
+        : (isExcl1 ? m.fundExclMain1Krouz : m.fundKrouzTotals);
+      const chosenFundSum = isExcl1And2
+        ? m.fundingExclMain1And2Sum
+        : (isExcl1 ? m.fundingExclMain1Sum : m.fundingSum);
+      const bothAmtTotal = chosenFundSum + m.shamLinkedSum;
+
+      const checksCount = Array.isArray(d.checks)
+        ? d.checks.reduce((acc, c) => {
+            const subs = Array.isArray(c.subChecks) ? c.subChecks : [];
+            if (subs.length > 0) {
+              return acc + subs.filter(s => (parseFloat(parseFormattedNumber(s)) || 0) > 0).length;
+            }
+            return acc + ((parseFloat(parseFormattedNumber(c.amount)) || 0) > 0 ? 1 : 0);
+          }, 0)
+        : 0;
+
+      const receiptsCount = Array.isArray(d.receipts)
+        ? d.receipts.filter(r => (parseFloat(parseFormattedNumber(r.amount)) || 0) > 0).length
+        : 0;
+
+      const formatDenomList = (getVal) => DENOMS
+        .map(denom => `• ${denom}: ${fmtK(getVal(denom))}`)
+        .join('\n');
+
+      const auditPiecesLines = (m.auditLines || [])
+        .filter(item => item.pcs > 0)
+        .map(item => `• فئة ${item.denom}: ${item.pcs.toLocaleString('en-US')} قطعة (${formatSP(item.lineAmt)})`);
+
+      const lines = [
+        `*ملخص يوم ${currentDate}*`,
+        `━━━━━━━━━━━━━━`,
+        `*الحركة المالية*`,
+        `الرصيد الابتدائي: *${formatSP(m.initBal)}*`,
+        `إجمالي المقبوضات: *+${formatSP(m.totalReceipts)}*`,
+        `إجمالي المدفوعات: *-${formatSP(m.totalPayments)}*`,
+        `الرصيد الحالي: *${formatSP(m.finalBalance)}*`,
+        `عدد طلبات السحب: *${checksCount}*`,
+        `عدد طلبات الإيداع: *${receiptsCount}*`,
+        `السحب — نقداً: *${formatSP(m.checksCashSum)}*`,
+        `السحب — شام كاش: *${formatSP(m.checksShamSum)}*`,
+        `مقبوضات إضافية — نقداً: *${formatSP(m.receiptsCashSum)}*`,
+        `مقبوضات إضافية — شام كاش: *${formatSP(m.receiptsShamSum)}*`,
+        `━━━━━━━━━━━━━━`,
+        `*الجرد الفعلي*`,
+        `الرصيد الدفتري الحالي: *${formatSP(m.finalBalance)}*`,
+        `قيمة الرصيد الورقي: *${formatSP(m.paperTotal)}*`,
+        `شام كاش (البرنامج): *${formatSP(m.shamAppVal)}*`,
+        `الإجمالي الفعلي: *${formatSP(m.actualTotal)}*`,
+        `الحالة: *${statusLine}*`
+      ];
+
+      if (auditPiecesLines.length > 0) {
+        lines.push(`*تفاصيل قطع الجرد الورقي:*`, ...auditPiecesLines);
+      }
+
+      lines.push(
+        `━━━━━━━━━━━━━━`,
+        `*التمويل وشام كاش (${isExcl1And2 ? 'بدون تمويل 1+2' : (isExcl1 ? 'بدون تمويل 1' : 'تمويل كامل')})*`,
+        ``,
+        `*التمويل — الإجمالي: ${formatSP(chosenFundSum)}*`,
+        formatDenomList(denom => chosenFundKrouz[denom] || 0),
+        ``,
+        `*شام كاش — الإجمالي: ${formatSP(m.shamLinkedSum)}*`,
+        formatDenomList(denom => m.shamKrouzTotals[denom] || 0),
+        ``,
+        `*مجموع الفئات — الإجمالي: ${formatSP(bothAmtTotal)}*`,
+        formatDenomList(denom => (chosenFundKrouz[denom] || 0) + (m.shamKrouzTotals[denom] || 0))
+      );
+
+      const notesText = (d.dayNotes || '').trim();
+      if (notesText) {
+        lines.push(`━━━━━━━━━━━━━━`, `ملاحظات: ${notesText}`);
+      }
+
+      return lines.join('\n');
+    }
+
+    function shareSummaryWhatsApp() {
+      const d = getCurrentDayData();
+      const m = computeDayMetrics(d);
+      const text = buildWhatsAppSummaryText(d, m);
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function openDailyPrintSummary() {
+      const d = getCurrentDayData();
+      const m = computeDayMetrics(d);
+
+      const subtitleEl = document.getElementById('printDateSubtitle');
+      if (subtitleEl) {
+        subtitleEl.textContent = `التاريخ: ${currentDate}`;
+      }
+
+      const roundedDiff = Math.round(m.diff);
+      let statusLabel = 'الجرد صحيح ومطابق تماماً';
+      let diffFormatted = '0 SP';
+      let statusBg = '#ecfdf5';
+      let statusBorder = '#6ee7b7';
+      let statusColor = '#047857';
+
+      if (roundedDiff > 0) {
+        statusLabel = 'يوجد زيادة في الجرد';
+        diffFormatted = `+${formatSP(roundedDiff)}`;
+        statusBg = '#eff6ff';
+        statusBorder = '#93c5fd';
+        statusColor = '#1d4ed8';
+      } else if (roundedDiff < 0) {
+        statusLabel = 'يوجد نقص في الجرد';
+        diffFormatted = `-${formatSP(Math.abs(roundedDiff))}`;
+        statusBg = '#fef2f2';
+        statusBorder = '#fca5a5';
+        statusColor = '#b91c1c';
+      }
+
+      const auditRowsHtml = m.auditLines
+        .filter(item => item.pcs > 0)
+        .map(item => `
+          <tr>
+            <td>${item.denom}</td>
+            <td class="ltr-num">${item.pcs.toLocaleString('en-US')}</td>
+            <td class="ltr-num">${formatSP(item.lineAmt)}</td>
+          </tr>
+        `).join('');
+
+      const fundingHtml = m.fundingRowsSummary.length
+        ? `<table class="print-compact-table">
+            <thead><tr><th>الجهة / أمين الصندوق</th><th>الإجمالي</th></tr></thead>
+            <tbody>
+              ${m.fundingRowsSummary.map(row => `
+                <tr>
+                  <td class="name-col">${escapeAttr(row.name)}</td>
+                  <td class="ltr-num">${formatSP(row.total)}</td>
+                </tr>
+              `).join('')}
+              <tr class="totals-row">
+                <td>إجمالي التمويل</td>
+                <td class="ltr-num">${formatSP(m.fundingSum)}</td>
+              </tr>
+            </tbody>
+          </table>`
+        : `<p class="hint" style="margin:0;">إجمالي جدول التمويل: ${formatSP(0)}</p>`;
+
+      const shamHtml = m.shamRowsSummary.length
+        ? `<table class="print-compact-table">
+            <thead><tr><th>الاسم</th><th>مرتبط</th><th>يدوي</th></tr></thead>
+            <tbody>
+              ${m.shamRowsSummary.map(row => `
+                <tr>
+                  <td class="name-col">${escapeAttr(row.name)}</td>
+                  <td class="ltr-num">${formatSP(row.linked)}</td>
+                  <td class="ltr-num">${formatSP(row.manual)}</td>
+                </tr>
+              `).join('')}
+              <tr class="totals-row">
+                <td>الإجمالي</td>
+                <td class="ltr-num">${formatSP(m.shamLinkedSum)}</td>
+                <td class="ltr-num">${formatSP(m.shamManualSum)}</td>
+              </tr>
+            </tbody>
+          </table>`
+        : `<p class="hint" style="margin:0;">إجمالي شام كاش (مرتبط): ${formatSP(0)} — (يدوي): ${formatSP(0)}</p>`;
+
+      const checksCount = Array.isArray(d.checks)
+        ? d.checks.reduce((acc, c) => {
+            const subs = Array.isArray(c.subChecks) ? c.subChecks : [];
+            if (subs.length > 0) {
+              return acc + subs.filter(s => (parseFloat(parseFormattedNumber(s)) || 0) > 0).length;
+            }
+            return acc + ((parseFloat(parseFormattedNumber(c.amount)) || 0) > 0 ? 1 : 0);
+          }, 0)
+        : 0;
+
+      const receiptsCount = Array.isArray(d.receipts)
+        ? d.receipts.filter(r => (parseFloat(parseFormattedNumber(r.amount)) || 0) > 0).length
+        : 0;
+
+      const notesText = (d.dayNotes || '').trim();
+
+      const contentEl = document.getElementById('printSummaryContent');
+      if (contentEl) {
+        contentEl.innerHTML = `
+          <div class="print-section">
+            <h4 class="print-section-title">ملخص الصندوق والحركة المالية</h4>
+            <div class="print-summary-grid">
+              <div class="print-kv"><span>الرصيد الابتدائي</span><strong>${formatSP(m.initBal)}</strong></div>
+              <div class="print-kv"><span>إجمالي المقبوضات</span><strong style="color:#059669;">+${formatSP(m.totalReceipts)}</strong></div>
+              <div class="print-kv"><span>إجمالي المدفوعات</span><strong style="color:#dc2626;">-${formatSP(m.totalPayments)}</strong></div>
+              <div class="print-kv"><span>الرصيد الحالي</span><strong style="color:#1d4ed8;">${formatSP(m.finalBalance)}</strong></div>
+              <div class="print-kv"><span>عدد طلبات السحب</span><strong>${checksCount.toLocaleString('en-US')}</strong></div>
+              <div class="print-kv"><span>عدد طلبات الإيداع</span><strong>${receiptsCount.toLocaleString('en-US')}</strong></div>
+              <div class="print-kv"><span>السحب — نقداً</span><strong>${formatSP(m.checksCashSum)}</strong></div>
+              <div class="print-kv"><span>السحب — شام كاش</span><strong>${formatSP(m.checksShamSum)}</strong></div>
+              <div class="print-kv"><span>مقبوضات إضافية — نقداً</span><strong>${formatSP(m.receiptsCashSum)}</strong></div>
+              <div class="print-kv"><span>مقبوضات إضافية — شام كاش</span><strong>${formatSP(m.receiptsShamSum)}</strong></div>
+            </div>
+            ${notesText ? `<div class="print-note-box"><strong>ملاحظات اليوم:</strong> ${escapeAttr(notesText)}</div>` : ''}
+          </div>
+
+          <div class="print-section">
+            <h4 class="print-section-title">الجرد الفعلي ومطابقة الرصيد</h4>
+            ${auditRowsHtml ? `<div style="overflow-x:auto; margin-bottom:6px;">
+              <table class="print-compact-table">
+                <thead><tr><th>الفئة</th><th>عدد القطع</th><th>المجموع</th></tr></thead>
+                <tbody>${auditRowsHtml}</tbody>
+              </table>
+            </div>` : ''}
+            <div class="print-summary-grid">
+              <div class="print-kv"><span>قيمة الرصيد الورقي</span><strong>${formatSP(m.paperTotal)}</strong></div>
+              <div class="print-kv"><span>رصيد برنامج شام كاش</span><strong>${formatSP(m.shamAppVal)}</strong></div>
+              <div class="print-kv"><span>الإجمالي الفعلي</span><strong>${formatSP(m.actualTotal)}</strong></div>
+              <div class="print-kv"><span>الرصيد الدفتري الحالي</span><strong>${formatSP(m.finalBalance)}</strong></div>
+            </div>
+            <div class="print-status-banner" style="background:${statusBg}; border-color:${statusBorder}; color:${statusColor};">
+              <span>${statusLabel}</span>
+              <span class="ltr-num">${diffFormatted}</span>
+            </div>
+          </div>
+
+          <div class="print-section">
+            <h4 class="print-section-title">التمويل وشام كاش</h4>
+            <div class="print-summary-grid">
+              <div>
+                <p class="hint" style="margin:0 0 4px; font-weight:800; color:#0f172a;">جدول التمويل</p>
+                ${fundingHtml}
+              </div>
+              <div>
+                <p class="hint" style="margin:0 0 4px; font-weight:800; color:#0f172a;">جدول الشام كاش</p>
+                ${shamHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const modal = document.getElementById('printSummaryModal');
+      if (modal) {
+        modal.removeAttribute('aria-hidden');
+        modal.style.setProperty('display', 'flex', 'important');
+        modal.classList.add('open');
+      }
+    }
+
+    function closeDailyPrintSummary(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      const modal = document.getElementById('printSummaryModal');
+      if (modal) {
+        modal.classList.remove('open');
+        modal.style.setProperty('display', 'none', 'important');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+      const contentEl = document.getElementById('printSummaryContent');
+      if (contentEl) contentEl.innerHTML = '';
+    }
+
+    function saveAuditAndRecalc() {
+      const d = getCurrentDayData();
+      if (isDayLocked(d)) return;
+      if (!d.auditPieces) d.auditPieces = emptyDenoms();
+      DENOMS.forEach(denom => {
+        const inp = document.getElementById(`auditPiece_${denom}`);
+        if (inp) d.auditPieces[denom] = parseFormattedNumber(inp.value);
+      });
+      const shamAppInp = document.getElementById('shamAppBalance');
+      if (shamAppInp) d.shamAppBalance = parseFormattedNumber(shamAppInp.value);
+      persistDayData(d);
+      recalc();
+    }
+
+
+    function renderAll() {
+      document.getElementById('workDate').value = currentDate;
+      const d = getCurrentDayData();
+      document.getElementById('initBalance').value = formatCommaInput(d.initBalance);
+      document.getElementById('dayNotes').value = d.dayNotes;
+      DENOMS.forEach(denom => {
+        const inp = document.getElementById(`auditPiece_${denom}`);
+        if (inp) inp.value = formatCommaInput(d.auditPieces ? (d.auditPieces[denom] ?? '') : '');
+      });
+      const shamAppInp = document.getElementById('shamAppBalance');
+      if (shamAppInp) shamAppInp.value = formatCommaInput(d.shamAppBalance ?? '');
+      renderFundingTable(d);
+      renderShamTable(d);
+      renderChecks(d);
+      renderReceipts(d);
+      recalc();
+    }
+
+
+    // === Lock Day (اعتماد وإقفال اليوم) ===
+    function isDayLocked(d) {
+      return Boolean(d && d.isLocked);
+    }
+
+    function applyLockStateUI(d) {
+      const locked = isDayLocked(d);
+      document.body.classList.toggle('day-locked-mode', locked);
+
+      const badge = document.getElementById('dayLockBadge');
+      const btn = document.getElementById('toggleDayLockBtn');
+      if (badge) {
+        badge.textContent = locked ? '🔒 اليوم معتمد ومقفل' : '🔓 اليوم مفتوح للتعديل';
+        badge.classList.toggle('locked', locked);
+      }
+      if (btn) {
+        btn.textContent = locked ? 'فك القفل للتعديل' : 'اعتماد وإقفال اليوم';
+        btn.className = locked ? 'btn btn-danger' : 'btn btn-income';
+      }
+
+      // Disable/enable all day data inputs & selects except date picker and preFundingModeSelect
+      const controls = document.querySelectorAll('.tab-panel input, .tab-panel select');
+      controls.forEach(el => {
+        if (el.id === 'preFundingModeSelect') return;
+        if (el.tagName === 'SELECT') {
+          el.disabled = locked;
+        } else if (el.type === 'number' || el.type === 'text' || el.type === 'password') {
+          if (!el.dataset.origReadonly) {
+            el.dataset.origReadonly = (el.id && el.id.startsWith('checkMainAmt_') && el.hasAttribute('readonly')) ? '1' : '0';
+          }
+          el.readOnly = locked || (el.dataset.origReadonly === '1');
+        }
+      });
+
+      const addButtons = document.querySelectorAll('#vaultOpsSection h2 button');
+      addButtons.forEach(b => {
+        b.disabled = locked;
+        b.style.opacity = locked ? '0.45' : '';
+      });
+    }
+
+
+    // === Lock Day PIN Protection ===
+    const DAY_PIN_STORAGE_KEY = 'payment_cashier_unlock_pin_v1';
+    let pendingUnlockCallback = null;
+
+    function getSavedDayPin() {
+      try {
+        const val = localStorage.getItem(DAY_PIN_STORAGE_KEY);
+        return (val && /^\d{4,8}$/.test(val)) ? val : '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function setSavedDayPin(pin) {
+      try {
+        if (pin && /^\d{4,8}$/.test(pin)) {
+          localStorage.setItem(DAY_PIN_STORAGE_KEY, pin);
+        } else {
+          localStorage.removeItem(DAY_PIN_STORAGE_KEY);
+        }
+        refreshPinBadge();
+      } catch (e) {}
+    }
+
+    function refreshPinBadge() {
+      const badge = document.getElementById('drawerPinBadge');
+      if (badge) {
+        badge.textContent = getSavedDayPin() ? 'مفعل' : 'غير مفعل';
+      }
+    }
+
+    function requestDayPinUnlock(onSuccess) {
+      const savedPin = getSavedDayPin();
+      if (!savedPin) {
+        if (typeof onSuccess === 'function') onSuccess();
+        return;
+      }
+      pendingUnlockCallback = onSuccess;
+      const modal = document.getElementById('pinPromptModal');
+      const inp = document.getElementById('pinPromptInput');
+      const err = document.getElementById('pinPromptError');
+      if (err) err.textContent = '';
+      if (inp) {
+        inp.value = '';
+        setTimeout(() => inp.focus(), 40);
+      }
+      if (modal) modal.classList.add('open');
+    }
+
+    function closePinPromptModal() {
+      pendingUnlockCallback = null;
+      const modal = document.getElementById('pinPromptModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function submitPinPrompt() {
+      const savedPin = getSavedDayPin();
+      const inp = document.getElementById('pinPromptInput');
+      const err = document.getElementById('pinPromptError');
+      const entered = (inp ? inp.value : '').trim();
+
+      if (entered !== savedPin) {
+        if (err) err.textContent = 'رمز PIN غير صحيح. حاول مرة أخرى.';
+        if (inp) {
+          inp.value = '';
+          inp.focus();
+        }
+        return;
+      }
+
+      const cb = pendingUnlockCallback;
+      pendingUnlockCallback = null;
+      const modal = document.getElementById('pinPromptModal');
+      if (modal) modal.classList.remove('open');
+      if (typeof cb === 'function') cb();
+    }
+
+    function openPinSetupModal() {
+      const hasPin = Boolean(getSavedDayPin());
+      const curWrap = document.getElementById('pinCurrentWrap');
+      const disBtn = document.getElementById('disablePinBtn');
+      const curInp = document.getElementById('pinCurrentInput');
+      const newInp = document.getElementById('pinNewInput');
+      const confInp = document.getElementById('pinConfirmInput');
+      const err = document.getElementById('pinSetupError');
+      const modal = document.getElementById('pinSetupModal');
+
+      if (curWrap) curWrap.style.display = hasPin ? 'block' : 'none';
+      if (disBtn) disBtn.style.display = hasPin ? 'inline-flex' : 'none';
+      if (curInp) curInp.value = '';
+      if (newInp) newInp.value = '';
+      if (confInp) confInp.value = '';
+      if (err) err.textContent = '';
+      if (modal) {
+        modal.classList.add('open');
+        setTimeout(() => {
+          if (hasPin && curInp) curInp.focus();
+          else if (newInp) newInp.focus();
+        }, 40);
+      }
+    }
+
+    function closePinSetupModal() {
+      const modal = document.getElementById('pinSetupModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function savePinSetup() {
+      const savedPin = getSavedDayPin();
+      const curInp = document.getElementById('pinCurrentInput');
+      const newInp = document.getElementById('pinNewInput');
+      const confInp = document.getElementById('pinConfirmInput');
+      const err = document.getElementById('pinSetupError');
+
+      if (savedPin) {
+        const curVal = (curInp ? curInp.value : '').trim();
+        if (curVal !== savedPin) {
+          if (err) err.textContent = 'الرمز الحالي غير صحيح.';
+          return;
+        }
+      }
+
+      const newVal = (newInp ? newInp.value : '').trim();
+      const confVal = (confInp ? confInp.value : '').trim();
+
+      if (!/^\d{4,8}$/.test(newVal)) {
+        if (err) err.textContent = 'يجب أن يتكون رمز PIN من 4 إلى 8 أرقام.';
+        return;
+      }
+      if (newVal !== confVal) {
+        if (err) err.textContent = 'تأكيد الرمز غير مطابق للرمز الجديد.';
+        return;
+      }
+
+      setSavedDayPin(newVal);
+      closePinSetupModal();
+      alert('تم حفظ رمز قفل اليوم (PIN) بنجاح.');
+    }
+
+    function disableDayPin() {
+      const savedPin = getSavedDayPin();
+      const curInp = document.getElementById('pinCurrentInput');
+      const err = document.getElementById('pinSetupError');
+      if (savedPin) {
+        const curVal = (curInp ? curInp.value : '').trim();
+        if (curVal !== savedPin) {
+          if (err) err.textContent = 'أدخل الرمز الحالي أولاً لإلغاء التفعيل.';
+          return;
+        }
+      }
+      setSavedDayPin('');
+      closePinSetupModal();
+      alert('تم إلغاء تفعيل رمز PIN.');
+    }
+
+    function performDayUnlock() {
+      const d = getCurrentDayData();
+      d.isLocked = false;
+      persistDayData(d);
+      document.body.classList.remove('day-locked-mode');
+
+      const badge = document.getElementById('dayLockBadge');
+      const btn = document.getElementById('toggleDayLockBtn');
+      if (badge) {
+        badge.textContent = '🔓 اليوم مفتوح للتعديل';
+        badge.classList.remove('locked');
+      }
+      if (btn) {
+        btn.disabled = false;
+        btn.style.pointerEvents = 'auto';
+        btn.style.opacity = '1';
+        btn.textContent = 'اعتماد وإقفال اليوم';
+        btn.className = 'btn btn-income';
+      }
+
+      document.querySelectorAll('.tab-panel input, .tab-panel select, .tab-panel button, #vaultOpsSection button').forEach(el => {
+        el.disabled = false;
+        el.style.pointerEvents = 'auto';
+        el.style.opacity = '';
+        if (el.tagName === 'INPUT' && el.type !== 'checkbox' && el.type !== 'radio') {
+          el.readOnly = false;
+        }
+      });
+
+      renderAll();
+    }
+
+    function toggleDayLock(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      const d = getCurrentDayData();
+      const currentlyLocked = Boolean(d && d.isLocked) || document.body.classList.contains('day-locked-mode');
+      if (!currentlyLocked) {
+        d.isLocked = true;
+        persistDayData(d);
+        renderAll();
+      } else {
+        if (getSavedDayPin()) {
+          requestDayPinUnlock(() => {
+            performDayUnlock();
+          });
+        } else {
+          performDayUnlock();
+        }
+      }
+    }
+
+    // === Snapshot Recovery & Smart Backup Reminder ===
+    const SNAPSHOT_STORAGE_KEY = 'payment_cashier_snapshot_v1';
+    const LAST_EXPORT_KEY = 'payment_cashier_last_export_v1';
+    let snapshotBannerDismissed = false;
+
+    function saveSafetySnapshot(reasonLabel) {
+      try {
+        const store = loadStore();
+        const snap = {
+          timestamp: Date.now(),
+          date: currentDate,
+          reason: reasonLabel || 'تحديث',
+          store
+        };
+        localStorage.setItem(SNAPSHOT_STORAGE_KEY, JSON.stringify(snap));
+        snapshotBannerDismissed = false;
+        refreshSmartBanners();
+      } catch (e) {}
+    }
+
+    function getSafetySnapshot() {
+      try {
+        return JSON.parse(localStorage.getItem(SNAPSHOT_STORAGE_KEY));
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function restoreLastSnapshot() {
+      const snap = getSafetySnapshot();
+      if (!snap || !snap.store) {
+        alert('لا توجد نقطة أمان محفوظة حالياً.');
+        return;
+      }
+      const timeStr = new Date(snap.timestamp).toLocaleString('ar');
+      if (!confirm(`استعادة النسخة المحفوظة (${snap.reason}) بتاريخ ${timeStr}؟`)) return;
+      saveStore(snap.store);
+      if (snap.date) currentDate = snap.date;
+      snapshotBannerDismissed = true;
+      renderAll();
+      refreshSmartBanners();
+      alert('تمت استعادة نقطة الأمان بنجاح.');
+    }
+
+    function dismissSnapshotBanner() {
+      snapshotBannerDismissed = true;
+      refreshSmartBanners();
+    }
+
+    function markBackupExportedNow() {
+      try {
+        localStorage.setItem(LAST_EXPORT_KEY, String(Date.now()));
+        refreshSmartBanners();
+      } catch (e) {}
+    }
+
+    function dismissBackupReminder() {
+      try {
+        const snoozeUntil = Date.now() - (12 * 3600 * 1000);
+        localStorage.setItem(LAST_EXPORT_KEY, String(snoozeUntil));
+        refreshSmartBanners();
+      } catch (e) {}
+    }
+
+    function refreshSmartBanners() {
+      const snapBanner = document.getElementById('snapshotRecoveryBanner');
+      const snap = getSafetySnapshot();
+      const drawerBadge = document.getElementById('drawerSnapshotBadge');
+      if (drawerBadge) {
+        drawerBadge.textContent = snap ? 'محفوظة' : 'فارغة';
+      }
+      if (snapBanner) {
+        if (snap && snap.store && !snapshotBannerDismissed) {
+          const snapText = document.getElementById('snapshotRecoveryText');
+          const dt = new Date(snap.timestamp).toLocaleTimeString('ar', { hour: '2-digit', minute: '2-digit' });
+          if (snapText) {
+            snapText.textContent = `نقطة أمان محفوظة (${snap.reason} — ${dt}) لليوم ${snap.date || currentDate}.`;
+          }
+          snapBanner.classList.add('open');
+        } else {
+          snapBanner.classList.remove('open');
+        }
+      }
+
+      const remBanner = document.getElementById('backupReminderBanner');
+      if (remBanner) {
+        let lastExport = 0;
+        try {
+          lastExport = parseInt(localStorage.getItem(LAST_EXPORT_KEY) || '0', 10) || 0;
+        } catch (e) {}
+        const hoursSince = lastExport > 0 ? (Date.now() - lastExport) / (1000 * 3600) : 999;
+        const hasAnyData = Object.keys(loadStore()).length > 0;
+        if (hasAnyData && hoursSince >= 24) {
+          remBanner.classList.add('open');
+        } else {
+          remBanner.classList.remove('open');
+        }
+      }
+    }
+
+    // === Keyboard Arrow Navigation Across Table Inputs ===
+    document.addEventListener('keydown', (e) => {
+      const target = e.target;
+      if (!target || !target.matches('input[type="text"], input[type="number"]')) return;
+      if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+
+      const cell = target.closest('td');
+      const row = target.closest('tr');
+      const table = target.closest('table');
+      if (!cell || !row || !table) return;
+
+      const colIdx = Array.from(row.children).indexOf(cell);
+      const rows = Array.from(table.querySelectorAll('tbody tr'));
+      const rowIdx = rows.indexOf(row);
+      if (rowIdx === -1 || colIdx === -1) return;
+
+      let nextInput = null;
+      if (e.key === 'ArrowDown' && rows[rowIdx + 1]) {
+        nextInput = rows[rowIdx + 1].children[colIdx]?.querySelector('input:not([readonly])');
+      } else if (e.key === 'ArrowUp' && rows[rowIdx - 1]) {
+        nextInput = rows[rowIdx - 1].children[colIdx]?.querySelector('input:not([readonly])');
+      } else if (e.key === 'ArrowLeft') {
+        for (let c = colIdx + 1; c < row.children.length; c++) {
+          const cand = row.children[c]?.querySelector('input:not([readonly])');
+          if (cand) { nextInput = cand; break; }
+        }
+      } else if (e.key === 'ArrowRight') {
+        for (let c = colIdx - 1; c >= 0; c--) {
+          const cand = row.children[c]?.querySelector('input:not([readonly])');
+          if (cand) { nextInput = cand; break; }
+        }
+      }
+
+      if (nextInput) {
+        e.preventDefault();
+        nextInput.focus();
+        if (typeof nextInput.select === 'function') nextInput.select();
+      }
+    });
+
+    function resetCurrentDay() {
+      const btn = document.querySelector('button[onclick="resetCurrentDay()"]');
+      if (btn && btn.dataset.armed !== '1') {
+        btn.dataset.armed = '1';
+        const origHtml = btn.innerHTML;
+        btn.innerHTML = '<span>اضغط مرة أخرى للتأكيد</span>';
+        setTimeout(() => {
+          if (btn.dataset.armed === '1') {
+            btn.dataset.armed = '';
+            btn.innerHTML = origHtml;
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = '';
+        btn.innerHTML = `
+          <span class="action-tile-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+          </span>
+          <span>تصفير اليوم</span>
+        `;
+      }
+      saveSafetySnapshot('قبل تصفير اليوم');
+      const emptyDay = getEmptyDay();
+      persistDayData(emptyDay);
+      renderAll();
+    }
+
+    function isDateKey(k) {
+      return /^\d{4}-\d{2}-\d{2}$/.test(String(k || '').trim());
+    }
+
+    function normalizeImportedStore(parsed) {
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        return null;
+      }
+
+      const dateEntries = Object.entries(parsed).filter(([k, v]) => isDateKey(k) && v && typeof v === 'object');
+      if (dateEntries.length > 0) {
+        const result = {};
+        dateEntries.forEach(([k, v]) => {
+          result[k] = v;
+        });
+        return { days: result, singleDate: null };
+      }
+
+      if (parsed.date && isDateKey(parsed.date)) {
+        const { date, ...dayPayload } = parsed;
+        return { days: { [date]: dayPayload }, singleDate: date };
+      }
+
+      const looksLikeDay = ('initBalance' in parsed) || ('checks' in parsed) || ('receipts' in parsed) || ('funding' in parsed) || ('auditPieces' in parsed);
+      if (looksLikeDay) {
+        return { days: { [currentDate]: parsed }, singleDate: currentDate };
+      }
+
+      return null;
+    }
+
+    function hasMeaningfulValue(val) {
+      if (val === null || val === undefined) return false;
+      if (typeof val === 'number') return val !== 0;
+      if (typeof val === 'string') {
+        const num = parseFloat(parseFormattedNumber(val));
+        if (!Number.isNaN(num) && num !== 0) return true;
+        return val.trim() !== '';
+      }
+      if (Array.isArray(val)) return val.some(hasMeaningfulValue);
+      if (typeof val === 'object') return Object.values(val).some(hasMeaningfulValue);
+      return Boolean(val);
+    }
+
+    function hasDayData(dayObj) {
+      if (!dayObj || typeof dayObj !== 'object') return false;
+      if (parseFloat(parseFormattedNumber(dayObj.initBalance)) !== 0 && !Number.isNaN(parseFloat(parseFormattedNumber(dayObj.initBalance)))) return true;
+      if (String(dayObj.dayNotes || '').trim() !== '') return true;
+      if (parseFloat(parseFormattedNumber(dayObj.shamAppBalance)) !== 0 && !Number.isNaN(parseFloat(parseFormattedNumber(dayObj.shamAppBalance)))) return true;
+
+      if (dayObj.auditPieces && Object.values(dayObj.auditPieces).some(v => (parseFloat(parseFormattedNumber(v)) || 0) !== 0)) {
+        return true;
+      }
+      if (dayObj.funding && Object.values(dayObj.funding).some(denoms =>
+        denoms && Object.values(denoms).some(v => (parseFloat(v) || 0) !== 0)
+      )) {
+        return true;
+      }
+      if (dayObj.shamCash && Object.values(dayObj.shamCash).some(denoms =>
+        denoms && Object.values(denoms).some(v => (parseFloat(v) || 0) !== 0)
+      )) {
+        return true;
+      }
+      if (dayObj.shamManual && Object.values(dayObj.shamManual).some(v => (parseFloat(parseFormattedNumber(v)) || 0) !== 0)) {
+        return true;
+      }
+      if (Array.isArray(dayObj.checks) && dayObj.checks.some(c => {
+        if (!c) return false;
+        if ((parseFloat(parseFormattedNumber(c.amount)) || 0) !== 0) return true;
+        if ((parseFloat(parseFormattedNumber(c.shamPart)) || 0) !== 0) return true;
+        if ((parseFloat(parseFormattedNumber(c.cashPart)) || 0) !== 0) return true;
+        if (Array.isArray(c.subChecks) && c.subChecks.some(s => (parseFloat(parseFormattedNumber(s)) || 0) !== 0)) return true;
+        return false;
+      })) {
+        return true;
+      }
+      if (Array.isArray(dayObj.receipts) && dayObj.receipts.some(r => {
+        if (!r) return false;
+        return (parseFloat(parseFormattedNumber(r.amount)) || 0) !== 0;
+      })) {
+        return true;
+      }
+      return false;
+    }
+
+    function exportDayJSON() {
+      const store = loadStore();
+      const dateKeys = Object.keys(store).filter(isDateKey).sort();
+      const populatedStore = {};
+
+      dateKeys.forEach(dk => {
+        if (hasDayData(store[dk])) {
+          populatedStore[dk] = store[dk];
+        }
+      });
+
+      const populatedKeys = Object.keys(populatedStore);
+      const payload = populatedKeys.length > 0
+        ? populatedStore
+        : { [currentDate]: store[currentDate] || getEmptyDay() };
+
+      const filename = populatedKeys.length > 0
+        ? `vault_backup_1.0.90_data_${currentDate}.json`
+        : `vault_backup_1.0.90_${currentDate}.json`;
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      markBackupExportedNow();
+    }
+
+    function importDayJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const normalized = normalizeImportedStore(parsed);
+          if (normalized && Object.keys(normalized.days).length > 0) {
+            saveSafetySnapshot('قبل استيراد JSON');
+            const currentStore = loadStore();
+            const importedKeys = Object.keys(normalized.days);
+
+            const mergeMode = confirm(
+              `تم العثور على بيانات (${importedKeys.length}) يوم في الملف: (${importedKeys.join(', ')})\n\nاضغط (موافق) لدمج هذه الأيام مع بياناتك الحالية دون مسح باقي الأيام.\nاضغط (إلغاء) لاستبدال كامل بيانات البرنامج بمحتوى الملف فقط.`
+            );
+
+            let nextStore;
+            if (mergeMode) {
+              nextStore = Object.assign({}, currentStore, normalized.days);
+            } else {
+              nextStore = Object.assign({}, normalized.days);
+            }
+
+            saveStore(nextStore);
+
+            if (!nextStore[currentDate] && normalized.singleDate) {
+              currentDate = normalized.singleDate;
+            }
+
+            renderAll();
+            alert(
+              mergeMode
+                ? `تم دمج بيانات (${importedKeys.join(', ')}) بنجاح مع الحفاظ على باقي الأيام.`
+                : 'تم استبدال البيانات بنسخة الملف بنجاح.'
+            );
+          } else {
+            alert('ملف النسخة غير صالح أو لا يحتوي على بيانات أيام.');
+          }
+        } catch (err) {
+          alert('تعذر قراءة الملف.');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function escapeAttr(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    renderAll();
+
+    // === Theme (Dark / Light) ===
+    const THEME_STORAGE_KEY = 'payment_cashier_theme_v1';
+
+    function getSavedTheme() {
+      try {
+        const t = localStorage.getItem(THEME_STORAGE_KEY);
+        return t === 'dark' ? 'dark' : 'light';
+      } catch (e) {
+        return 'light';
+      }
+    }
+
+    function applyTheme(mode) {
+      const isDark = mode === 'dark';
+      document.body.classList.toggle('dark-theme', isDark);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+      } catch (e) {}
+
+      const iconEl = document.getElementById('themeToggleIcon');
+      const drawerThemeLabel = document.getElementById('drawerThemeLabel');
+      const drawerThemeBadge = document.getElementById('drawerThemeBadge');
+
+      if (iconEl) iconEl.textContent = isDark ? '☀️' : '🌙';
+      if (drawerThemeLabel) drawerThemeLabel.textContent = isDark ? 'الوضع الفاتح' : 'الوضع الداكن';
+      if (drawerThemeBadge) drawerThemeBadge.textContent = isDark ? 'داكن' : 'فاتح';
+    }
+
+    function toggleThemeMode() {
+      const current = document.body.classList.contains('dark-theme') ? 'dark' : 'light';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    }
+
+
+    function openSideDrawer() {
+      const backdrop = document.getElementById('sideDrawerBackdrop');
+      const drawer = document.getElementById('sideDrawer');
+      if (backdrop) backdrop.classList.add('open');
+      if (drawer) drawer.classList.add('open');
+    }
+
+    function closeSideDrawer() {
+      const backdrop = document.getElementById('sideDrawerBackdrop');
+      const drawer = document.getElementById('sideDrawer');
+      if (backdrop) backdrop.classList.remove('open');
+      if (drawer) drawer.classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeSideDrawer();
+        closeDailyPrintSummary();
+        closeAboutModal();
+        closePinPromptModal();
+        closePinSetupModal();
+      }
+    });
+
+    applyTheme(getSavedTheme());
+
+    // === About Modal (AR) ===
+    const APP_VERSION = '1.0.90';
+    const LANG_STORAGE_KEY = 'payment_cashier_lang_v1';
+
+    const I18N_TEXTS = {
+      ar: {
+        pageTitle: 'البرنامج المحاسبي 1.0.90',
+        exportBtn: 'تصدير نسخة',
+        importBtn: 'استيراد نسخة',
+        resetBtn: 'تصفير اليوم',
+        resetConfirmBtn: 'اضغط مرة أخرى للتأكيد',
+        printSummaryBtn: 'ملخص يومي للطباعة',
+        aboutBtn: 'حول البرنامج',
+        tabVault: 'الصندوق',
+        tabRequests: 'الطلبات',
+        tabFunding: 'التمويل',
+        initBalLabel: 'الرصيد الابتدائي',
+        dayNotesLabel: 'ملاحظات اليوم',
+        dayNotesPh: 'أي ملاحظات أو مرجع تسوية...',
+        kpiInit: 'الرصيد الابتدائي',
+        kpiReceipts: 'إجمالي المقبوضات',
+        kpiPayments: 'إجمالي المدفوعات',
+        kpiFinal: 'الرصيد الحالي',
+        topChecksCash: 'السحب — نقداً',
+        topChecksSham: 'السحب — شام كاش',
+        topReceiptsCash: 'مقبوضات إضافية — نقداً',
+        topReceiptsSham: 'مقبوضات إضافية — شام كاش',
+        auditTitle: 'الجرد الفعلي ومطابقة الرصيد',
+        colDenom: 'الفئة',
+        colPieces: 'عدد القطع',
+        colTotal: 'المجموع',
+        paperBalanceLabel: 'قيمة الرصيد الورقي',
+        shamAppLabel: 'رصيد برنامج شام كاش',
+        actualTotalLabel: 'الإجمالي',
+        copyBtn: 'نسخ',
+        copiedBtn: 'تم النسخ',
+        withdrawalsTitle: 'السحب',
+        depositsTitle: 'الإيداع',
+        colAmount: 'المبلغ',
+        colNote: 'ملاحظة',
+        colDelete: 'حذف',
+        fundingSummaryTitle: 'ملخص التمويل والشام كاش',
+        colStatement: 'البيان',
+        fundingTableRowLabel: 'مجموع التمويل',
+        fundModeAll: 'تمويل كامل',
+        fundModeExcl1: 'بدون تمويل 1',
+        shamTableRowLabel: 'جدول الشام كاش',
+        bothDenomsRowLabel: 'مجموع الفئات',
+        fundingTableTitle: 'جدول التمويل',
+        colName: 'الاسم',
+        colLineTotal: 'إجمالي السطر',
+        krouzTotalRowLabel: 'إجمالي عدد الكروزات',
+        totalRowLabel: 'الإجمالي',
+        totalFundingBar: 'إجمالي جدول التمويل:',
+        shamTableTitle: 'جدول الشام كاش',
+        colShamLinked: 'الإجمالي (مرتبط)',
+        colShamManual: 'الإجمالي (يدوي)',
+        printModalTitle: 'الملخص اليومي للصندوق',
+        printDateSub: 'التاريخ:',
+        printNowBtn: 'طباعة الآن',
+        shareWaBtn: 'مشاركة واتساب',
+        closeBtn: 'إغلاق',
+        aboutTitle: 'حول البرنامج المحاسبي 1.0.90',
+        aboutVerPrefix: 'النسخة',
+        aboutDesc: 'نظام محاسبي يومي مخصص لإدارة الصندوق والمطابقة النقدية، متابعة طلبات السحب والإيداع، تنظيم جداول التمويل وشام كاش، وتوليد تقارير جاهزة للطباعة ومشاركة واتساب.',
+        aboutFeatures: [
+          'متابعة الرصيد الابتدائي والمقبوضات والمدفوعات وحساب الرصيد الحالي تلقائياً.',
+          'الجرد الورقي حسب الفئات ومطابقة الرصيد مع برنامج شام كاش وإظهار الزيادة أو النقص.',
+          'جداول التمويل وشام كاش وحساب عدد الكروزات والمجاميع بدقة.',
+          'تصدير واستيراد نسخ احتياطية بصيغة JSON، والطباعة ومشاركة الملخص عبر واتساب.'
+        ],
+        aboutMetaVerLabel: 'رقم النسخة',
+        aboutMetaStorageLabel: 'التخزين والنسخ الاحتياطي',
+        aboutMetaStorageVal: 'تخزين محلي (LocalStorage + JSON)',
+        aboutDoneBtn: 'تم',
+        statusMatched: 'الجرد صحيح ومطابق تماماً',
+        statusOver: 'يوجد زيادة في الجرد',
+        statusShort: 'يوجد نقص في الجرد'
+      }
+    };
+
+    function getSavedLang() {
+      return 'ar';
+    }
+
+    function t(key) {
+      return I18N_TEXTS.ar[key] || key;
+    }
+
+    function applyLanguage() {
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, 'ar');
+      } catch (e) {}
+
+      document.documentElement.lang = 'ar';
+      document.documentElement.dir = 'rtl';
+      document.title = I18N_TEXTS.ar.pageTitle;
+
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setText('btnPrintSummaryText', I18N_TEXTS.ar.printSummaryBtn);
+      setText('aboutBtnLabel', I18N_TEXTS.ar.aboutBtn);
+      setText('tabBtn_vault', I18N_TEXTS.ar.tabVault);
+      setText('tabBtn_requests', I18N_TEXTS.ar.tabRequests);
+      setText('reqSubTabBtn_withdraw', I18N_TEXTS.ar.withdrawalsTitle);
+      setText('reqSubTabBtn_deposit', I18N_TEXTS.ar.depositsTitle);
+      setText('tabBtn_funding', I18N_TEXTS.ar.tabFunding);
+
+      const initLbl = document.querySelector('label[for="initBalance"]');
+      if (initLbl) initLbl.textContent = I18N_TEXTS.ar.initBalLabel;
+      const notesLbl = document.querySelector('label[for="dayNotes"]');
+      if (notesLbl) notesLbl.textContent = t('dayNotesLabel');
+      const notesInp = document.getElementById('dayNotes');
+      if (notesInp) notesInp.placeholder = t('dayNotesPh');
+
+      const kpiBoxes = document.querySelectorAll('.kpi-box .kpi-label');
+      if (kpiBoxes[0]) kpiBoxes[0].textContent = t('kpiInit');
+      if (kpiBoxes[1]) kpiBoxes[1].textContent = t('kpiReceipts');
+      if (kpiBoxes[2]) kpiBoxes[2].textContent = t('kpiPayments');
+      if (kpiBoxes[3]) kpiBoxes[3].textContent = t('kpiFinal');
+
+      const topChecksCashEl = document.getElementById('topChecksCash');
+      if (topChecksCashEl && topChecksCashEl.previousElementSibling) topChecksCashEl.previousElementSibling.textContent = t('topChecksCash');
+      const topChecksShamEl = document.getElementById('topChecksSham');
+      if (topChecksShamEl && topChecksShamEl.previousElementSibling) topChecksShamEl.previousElementSibling.textContent = t('topChecksSham');
+      const topReceiptsCashEl = document.getElementById('topReceiptsCash');
+      if (topReceiptsCashEl && topReceiptsCashEl.previousElementSibling) topReceiptsCashEl.previousElementSibling.textContent = t('topReceiptsCash');
+      const topReceiptsShamEl = document.getElementById('topReceiptsSham');
+      if (topReceiptsShamEl && topReceiptsShamEl.previousElementSibling) topReceiptsShamEl.previousElementSibling.textContent = t('topReceiptsSham');
+
+      const auditTitleSpan = document.querySelector('#auditCard h2 span');
+      if (auditTitleSpan) auditTitleSpan.textContent = t('auditTitle');
+
+      const auditThs = document.querySelectorAll('#auditCard thead th');
+      if (auditThs[0]) auditThs[0].textContent = t('colDenom');
+      if (auditThs[1]) auditThs[1].textContent = t('colPieces');
+      if (auditThs[2]) auditThs[2].textContent = t('colTotal');
+
+      const paperEl = document.getElementById('paperBalanceTotal');
+      if (paperEl && paperEl.previousElementSibling) paperEl.previousElementSibling.textContent = t('paperBalanceLabel');
+      const shamAppLbl = document.querySelector('label[for="shamAppBalance"]');
+      if (shamAppLbl) shamAppLbl.textContent = t('shamAppLabel');
+      const actualEl = document.getElementById('actualTotalDisplay');
+      if (actualEl && actualEl.parentElement && actualEl.parentElement.previousElementSibling) {
+        actualEl.parentElement.previousElementSibling.textContent = t('actualTotalLabel');
+      }
+      setText('copyActualTotalLabel', t('copyBtn'));
+
+      const reqH2s = document.querySelectorAll('#vaultOpsSection h2 span:first-child');
+      if (reqH2s[0]) reqH2s[0].textContent = t('withdrawalsTitle');
+      if (reqH2s[1]) reqH2s[1].textContent = t('depositsTitle');
+
+      const reqTables = document.querySelectorAll('#vaultOpsSection table');
+      reqTables.forEach(tbl => {
+        const ths = tbl.querySelectorAll('thead th');
+        if (ths[1]) ths[1].textContent = t('colAmount');
+        if (ths[2]) ths[2].textContent = t('colNote');
+        if (ths[3]) ths[3].textContent = t('colDelete');
+      });
+
+      const fundSumH2 = document.querySelector('#preFundingSummaryCard h2 span');
+      if (fundSumH2) fundSumH2.textContent = t('fundingSummaryTitle');
+      const sumThs = document.querySelectorAll('#preFundingSummaryCard thead th');
+      if (sumThs[0]) sumThs[0].textContent = t('colStatement');
+      if (sumThs[7]) sumThs[7].textContent = t('totalRowLabel');
+
+      const sumFundLbl = document.querySelector('#summaryFund_500')?.closest('tr')?.querySelector('.name-col span');
+      if (sumFundLbl) sumFundLbl.textContent = t('fundingTableRowLabel');
+      const modeSel = document.getElementById('preFundingModeSelect');
+      if (modeSel && modeSel.options.length >= 2) {
+        modeSel.options[0].textContent = t('fundModeAll');
+        modeSel.options[1].textContent = t('fundModeExcl1');
+        if (modeSel.options[2]) modeSel.options[2].textContent = 'بدون تمويل 1+2';
+      }
+      const sumShamLbl = document.querySelector('#summarySham_500')?.closest('tr')?.querySelector('.name-col');
+      if (sumShamLbl) sumShamLbl.textContent = t('shamTableRowLabel');
+      const sumBothLbl = document.querySelector('#summaryBoth_500')?.closest('tr')?.querySelector('.name-col');
+      if (sumBothLbl) sumBothLbl.textContent = t('bothDenomsRowLabel');
+
+      const fundingCards = document.querySelectorAll('#tabPanel_funding .card');
+      if (fundingCards[1]) {
+        const h2s = fundingCards[1].querySelectorAll('h2 span');
+        if (h2s[0]) h2s[0].textContent = t('fundingTableTitle');
+        const ths = fundingCards[1].querySelectorAll('thead th');
+        if (ths[0]) ths[0].textContent = t('colName');
+        if (ths[7]) ths[7].textContent = t('colLineTotal');
+        const krouzRowFirst = document.getElementById('colKrouz_500')?.closest('tr')?.querySelector('td:first-child');
+        if (krouzRowFirst) krouzRowFirst.textContent = t('krouzTotalRowLabel');
+        const totRowFirst = document.getElementById('colTot_500')?.closest('tr')?.querySelector('td:first-child');
+        if (totRowFirst) totRowFirst.textContent = t('totalRowLabel');
+        const barFirst = document.getElementById('totalFundingAll')?.previousElementSibling;
+        if (barFirst) barFirst.textContent = t('totalFundingBar');
+      }
+      if (fundingCards[2]) {
+        const h2s = fundingCards[2].querySelectorAll('h2 span');
+        if (h2s[0]) h2s[0].textContent = t('shamTableTitle');
+        const ths = fundingCards[2].querySelectorAll('thead th');
+        if (ths[0]) ths[0].textContent = t('colName');
+        if (ths[2]) ths[2].textContent = t('colShamLinked');
+        if (ths[3]) ths[3].textContent = t('colShamManual');
+        const shamTotFirst = document.getElementById('shamColKrouz_500')?.closest('tr')?.querySelector('td:first-child');
+        if (shamTotFirst) shamTotFirst.textContent = t('totalRowLabel');
+      }
+
+      const printActions = document.querySelectorAll('.print-actions button');
+      if (printActions[0]) printActions[0].textContent = t('printNowBtn');
+      if (printActions[1]) printActions[1].title = t('shareWaBtn');
+      if (printActions[2]) printActions[2].textContent = t('closeBtn');
+
+      const exportBtnSpan = document.querySelector('button[onclick="exportDayJSON()"] span:last-child');
+      if (exportBtnSpan) exportBtnSpan.textContent = t('exportBtn');
+
+      const importBtnSpan = document.querySelector('button[onclick*="importFile"] span:last-child');
+      if (importBtnSpan) importBtnSpan.textContent = t('importBtn');
+
+      const resetBtn = document.querySelector('button[onclick="resetCurrentDay()"]');
+      if (resetBtn && resetBtn.dataset.armed !== '1') {
+        const resetSpan = resetBtn.querySelector('span:last-child');
+        if (resetSpan) resetSpan.textContent = t('resetBtn');
+      }
+
+      const printTitleEl = document.getElementById('printModalTitle');
+      if (printTitleEl) printTitleEl.textContent = t('printModalTitle');
+
+      const renameBtns = document.querySelectorAll('.rename-btn');
+      renameBtns.forEach(btn => {
+        btn.textContent = '✏️';
+        btn.title = 'تعديل أمين الصندوق';
+      });
+
+      const subLabels = document.querySelectorAll('.subcheck-row span');
+      subLabels.forEach((sp, i) => {
+        sp.textContent = `${i + 1}`;
+      });
+
+      const splitLabels = document.querySelectorAll('.split-field-row label');
+      splitLabels.forEach((lbl, i) => {
+        if (i % 2 === 0) lbl.textContent = 'شام كاش';
+        else lbl.textContent = 'نقداً';
+      });
+
+      const selectOpts = document.querySelectorAll('select option');
+      selectOpts.forEach(opt => {
+        const v = opt.value;
+        if (v === 'نقداً') opt.textContent = 'نقداً';
+        else if (v === 'شام كاش') opt.textContent = 'شام كاش';
+        else if (v === 'شام كاش + نقداً') opt.textContent = 'شام كاش + نقداً';
+      });
+
+      renderAboutModalContent();
+      recalc();
+    }
+
+    function renderAboutModalContent() {
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      setText('aboutModalTitle', t('aboutTitle'));
+      setText('aboutVersionBadge', `${t('aboutVerPrefix')} ${APP_VERSION}`);
+      setText('aboutDescText', t('aboutDesc'));
+      setText('aboutMetaVerLabel', t('aboutMetaVerLabel'));
+      setText('aboutMetaVerVal', APP_VERSION);
+      setText('aboutMetaStorageLabel', t('aboutMetaStorageLabel'));
+      setText('aboutMetaStorageVal', t('aboutMetaStorageVal'));
+      setText('aboutCloseBtnTop', t('closeBtn'));
+      setText('aboutCloseBtnBottom', t('aboutDoneBtn'));
+
+      const ul = document.getElementById('aboutFeaturesList');
+      const feats = I18N_TEXTS.ar.aboutFeatures;
+      if (ul && Array.isArray(feats)) {
+        ul.innerHTML = feats.map(item => `<li>${escapeAttr(item)}</li>`).join('');
+      }
+    }
+
+    function openAboutModal() {
+      renderAboutModalContent();
+      const modal = document.getElementById('aboutAppModal');
+      if (modal) modal.classList.add('open');
+    }
+
+    function closeAboutModal() {
+      const modal = document.getElementById('aboutAppModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    applyLanguage();
+    refreshPinBadge();
+
+    function copyActualTotalValue() {
+      const d = getCurrentDayData();
+      const m = computeDayMetrics(d);
+      const rawNumberStr = String(Math.round(m.actualTotal));
+
+      const onCopied = () => {
+        const lbl = document.getElementById('copyActualTotalLabel');
+        if (lbl) {
+          lbl.textContent = 'تم النسخ';
+          setTimeout(() => { lbl.textContent = 'نسخ'; }, 1400);
+        }
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(rawNumberStr).then(onCopied).catch(() => {
+          fallbackCopyText(rawNumberStr, onCopied);
+        });
+      } else {
+        fallbackCopyText(rawNumberStr, onCopied);
+      }
+    }
+
+    function fallbackCopyText(text, onDone) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (typeof onDone === 'function') onDone();
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+
+    </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js', { scope: './' })
+        .then(reg => reg.update())
+        .catch(() => {});
+    }
+  </script>
+</body>
+</html>
